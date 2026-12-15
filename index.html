@@ -1,1325 +1,1525 @@
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>คู่มือเที่ยวญี่ปุ่น 5 วัน 4 คืน: โตเกียว 3 คืน + นอนดูฟูจิคาวากุจิโกะ 1 คืน</title>
-  <!-- Google Fonts: Prompt & Sarabun -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เซี่ยงไฮ้ 5 วัน 4 คืน (ฉบับสมบูรณ์สำหรับ 4 คน) — อินโฟกราฟิกท่องเที่ยว</title>
+
+  <!-- Google Fonts: Prompt (หัวข้อ), Sarabun (เนื้อหา), Noto Sans SC (ภาษาจีน) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            cream: '#FAF6F0',
-            vermilion: '#C83E2B',
-            indigojp: '#1D3557',
-            matcha: '#4A7C59',
-            goldjp: '#C9973E',
-            sakura: '#F5D8D3',
-            ink: '#22262A'
-          },
           fontFamily: {
-            heading: ['Prompt', 'sans-serif'],
-            body: ['Sarabun', 'sans-serif']
+            heading: ['"Prompt"', 'sans-serif'],
+            sans: ['"Sarabun"', 'sans-serif'],
+            zh: ['"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#C81D25',
+              dark: '#991B1B',
+              soft: '#FEF2F2',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+            },
+            navy: {
+              DEFAULT: '#0F172A',
+              light: '#1E293B',
+            }
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
-    body {
-      background-color: #EFEAE1;
-      font-family: 'Sarabun', sans-serif;
-      color: #22262A;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Prompt', sans-serif;
-    }
-    .magazine-sheet {
-      background-color: #FAF6F0;
-      background-image: radial-gradient(rgba(29, 53, 87, 0.035) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-    .jp-rule {
-      height: 3px;
-      background: linear-gradient(90deg, #C83E2B 0%, #C9973E 50%, #1D3557 100%);
-    }
-    .timeline-rail {
-      position: relative;
-    }
-    .timeline-rail::before {
-      content: '';
-      position: absolute;
-      left: 15px;
-      top: 20px;
-      bottom: 20px;
-      width: 2px;
-      background: linear-gradient(180deg, #C83E2B 0%, #C9973E 50%, #1D3557 100%);
-      opacity: 0.35;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    /* ซ่อน Scrollbar สำหรับแถบเมนูแนวนอน */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* สไตล์สำหรับการพิมพ์หรือบันทึก PDF */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
-      body {
-        background: #FAF6F0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .magazine-sheet {
-        box-shadow: none !important;
-        border: none !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
-      }
-      .avoid-break {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .print-show {
-        display: block !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-avoid-break { break-inside: avoid; }
     }
   </style>
 </head>
-<body class="pb-14">
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-[#C81D25] selection:text-white">
 
   <!-- =========================================================
-       แถบนำทางด่วนติดด้านบน (STICKY QUICK JUMP NAV)
+       SCROLL PROGRESS BAR (แถบแสดงความคืบหน้าการอ่านด้านบนสุด)
        ========================================================= -->
-  <nav class="no-print sticky top-0 z-40 bg-indigojp/95 backdrop-blur-md text-white border-b border-white/15 shadow-lg">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- โลโก้ -->
-      <a href="#top" class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-vermilion text-white font-heading font-extrabold text-sm shadow">JP</span>
-        <div>
-          <span class="font-heading font-bold text-sm sm:text-base tracking-tight block leading-none">โตเกียว 3 คืน + ฟูจิ 1 คืน</span>
-          <span class="text-[11px] text-sakura block">อินโฟกราฟิก 5 วัน 4 คืน (2 คน)</span>
-        </div>
-      </a>
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-50 no-print">
+    <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#C81D25] via-[#D97706] to-[#0F172A] transition-all duration-100"></div>
+  </div>
 
-      <!-- ปุ่ม Quick Jump Tabs -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 max-w-full">
-        <a href="#section-stay" class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold bg-white/10 hover:bg-vermilion text-white transition whitespace-nowrap">
-          🏨 ที่พัก &amp; ทริคฝากกระเป๋า
-        </a>
-        <a href="#section-transit" class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold bg-white/10 hover:bg-vermilion text-white transition whitespace-nowrap">
-          🚆 บัตรเดินทาง
-        </a>
-        <a href="#section-itinerary" class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold bg-vermilion hover:opacity-90 text-white shadow transition whitespace-nowrap">
-          🗺️ แพลน 5 วัน
-        </a>
-        <a href="#section-budget" class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold bg-white/10 hover:bg-vermilion text-white transition whitespace-nowrap">
-          💰 งบประมาณ
-        </a>
-        <a href="#section-phrases" class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold bg-white/10 hover:bg-vermilion text-white transition whitespace-nowrap">
-          🗣️ คลังคำศัพท์ (64)
-        </a>
+  <!-- =========================================================
+       STICKY TOP NAVIGATION BAR (แถบนำทางด้านบน)
+       ========================================================= -->
+  <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <!-- โลโก้ย่อ -->
+        <button onclick="switchTopTab('all')" class="flex items-center gap-2.5 shrink-0 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C81D25] via-[#991B1B] to-[#0F172A] flex items-center justify-center text-amber-300 font-heading font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform">
+            SH
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="font-heading font-bold text-slate-900 text-sm">เซี่ยงไฮ้ 5 วัน 4 คืน</div>
+            <div class="text-[11px] text-slate-500">ฉบับสมบูรณ์สำหรับ 4 ท่าน</div>
+          </div>
+        </button>
+
+        <!-- แถบแท็บเลือกหมวดหมู่ -->
+        <nav id="topNavTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="เมนูหลัก">
+          <button data-tab="all" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all bg-[#0F172A] text-white shadow-sm">
+            ดูทั้งหมด
+          </button>
+          <button data-tab="overview" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            1. ภาพรวม &amp; การเดินทาง
+          </button>
+          <button data-tab="hotels" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            2. ที่พัก 4 คน
+          </button>
+          <button data-tab="itinerary" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            3. แผนเที่ยว 5 วัน
+          </button>
+          <button data-tab="highlights" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            4. ร้านอาหาร &amp; 10 มุมถ่ายรูป
+          </button>
+          <button data-tab="phrases" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            5. ภาษาจีนเอาตัวรอด (96)
+          </button>
+          <button data-tab="maps" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-medium transition-all text-slate-600 hover:bg-slate-100">
+            6. รวมพิกัด Maps
+          </button>
+        </nav>
+
+        <!-- ปุ่มพิมพ์ / PDF -->
+        <button onclick="window.print()" class="shrink-0 hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-heading font-semibold transition-colors" title="พิมพ์หรือบันทึกเป็น PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>พิมพ์ / PDF</span>
+        </button>
       </div>
-
-      <!-- ปุ่มพิมพ์ / บันทึกเป็น PDF -->
-      <button onclick="printGuide()" class="flex items-center gap-1.5 bg-goldjp hover:bg-[#b88632] text-indigojp font-heading font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-        </svg>
-        <span class="hidden sm:inline">พิมพ์ / PDF</span>
-      </button>
     </div>
-  </nav>
+  </header>
 
   <!-- =========================================================
-       โครงหลักนิตยสารอินโฟกราฟิก
+       HERO HEADER (ปกอินโฟกราฟิก Modern Editorial)
        ========================================================= -->
-  <main id="top" class="magazine-sheet max-w-6xl mx-auto sm:mt-6 sm:rounded-3xl shadow-2xl border border-[#E4DDD2] overflow-hidden">
+  <section id="heroBanner" class="relative overflow-hidden bg-[#0F172A] text-white">
+    <div class="absolute inset-0">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Bund,_Shanghai_at_night.jpg?width=1400"
+        alt="เดอะบันด์และหอไข่มุกตะวันออก เซี่ยงไฮ้ ยามค่ำคืน"
+        class="w-full h-full object-cover opacity-40 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#991B1B]/60 to-[#0F172A]/95"></div>
+    </div>
 
-    <!-- แบนเนอร์ปกนิตยสาร (HERO BANNER) -->
-    <header class="relative bg-indigojp text-white overflow-hidden">
-      <div class="relative min-h-[340px] sm:min-h-[400px] flex items-end">
-        <!-- ภาพพื้นหลังภูเขาไฟฟูจิริมทะเลสาบคาวากุจิโกะ -->
-        <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1400&q=85"
-             onerror="this.onerror=null;this.src='https://placehold.co/1400x500/1D3557/FAF6F0?text=Mount+Fuji+%26+Lake+Kawaguchiko';"
-             alt="ภูเขาไฟฟูจิริมทะเลสาบคาวากุจิโกะ"
-             class="absolute inset-0 w-full h-full object-cover object-center opacity-55">
-        <div class="absolute inset-0 bg-gradient-to-t from-indigojp via-indigojp/75 to-indigojp/25"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold tracking-wide shadow">
+          SHANGHAI ONLY • เที่ยวเจาะลึกเซี่ยงไฮ้
+        </span>
+        <span class="px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-heading font-semibold">
+          Modern Editorial Travel Infographic
+        </span>
+      </div>
 
-        <!-- เนื้อหาบนปก -->
-        <div class="relative z-10 w-full p-6 sm:p-10 lg:p-12">
-          <div class="inline-flex items-center gap-2 bg-vermilion text-white font-heading text-xs font-bold px-3.5 py-1 rounded-full tracking-wider mb-3 shadow">
-            <span>JAPAN INFOGRAPHIC MAGAZINE • UPDATED EDITION</span>
+      <h1 class="text-center font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight">
+        เซี่ยงไฮ้ 5 วัน 4 คืน<br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-amber-200 text-2xl sm:text-4xl lg:text-5xl">
+          ฉบับสมบูรณ์สำหรับ 4 คน
+        </span>
+      </h1>
+      <p class="mt-4 max-w-3xl mx-auto text-center text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed">
+        ครบทุกมิติของมหานครเซี่ยงไฮ้ ทั้งเมืองเก่าคลาสสิก สัมปทานฝรั่งเศส ดิสนีย์แลนด์ เมืองโบราณริมน้ำ และตึกระฟ้าล้ำยุค พร้อมวิธีเดินทาง ที่พักคุ้มค่า ลิงก์ Google Maps และคลังภาษาจีนเอาตัวรอด
+      </p>
+
+      <!-- 5 Infographic Stat Cards -->
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 max-w-6xl mx-auto">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-amber-300 text-[11px] font-heading font-semibold uppercase">ระยะเวลา</div>
+          <div class="mt-1 font-heading font-bold text-lg sm:text-xl text-white">5 วัน 4 คืน</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">เจาะลึกครบทุกโซน</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-amber-300 text-[11px] font-heading font-semibold uppercase">จำนวนผู้เดินทาง</div>
+          <div class="mt-1 font-heading font-bold text-lg sm:text-xl text-white">4 ท่าน</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">หารที่พัก &amp; DiDi คุ้มสุด</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-amber-300 text-[11px] font-heading font-semibold uppercase">พิกัดนำทาง</div>
+          <div class="mt-1 font-heading font-bold text-lg sm:text-xl text-white">30+ พิกัด</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">เชื่อม Google Maps ทุกจุด</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-amber-300 text-[11px] font-heading font-semibold uppercase">ภาษาจีนเอาตัวรอด</div>
+          <div class="mt-1 font-heading font-bold text-lg sm:text-xl text-white">96 ประโยค</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">พร้อมเสียงอ่าน &amp; ขยายจอ</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-[#C81D25]/80 to-[#991B1B]/80 backdrop-blur-md border border-amber-400/40 rounded-2xl p-4 text-center">
+          <div class="text-amber-200 text-[11px] font-heading font-semibold uppercase">งบประมาณโดยประมาณ</div>
+          <div class="mt-1 font-heading font-bold text-lg sm:text-xl text-white">18,000–25,000</div>
+          <div class="text-[11px] text-amber-100 mt-0.5">บาท / คน (รวมค่าใช้จ่ายหลัก)</div>
+        </div>
+      </div>
+
+      <!-- Visual Timeline 5 วันอย่างย่อ -->
+      <div class="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-5 max-w-6xl mx-auto">
+        <div class="text-xs font-heading font-semibold text-amber-300 mb-3 flex items-center gap-2">
+          <span>🗺️</span> แผนผังเส้นทาง 5 วัน 4 คืนอย่างย่อ (กดที่วันเพื่อข้ามไปยังรายละเอียด)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <button onclick="jumpToDay('1')" class="text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+            <div class="text-[11px] font-heading font-bold text-amber-300">DAY 1</div>
+            <div class="font-heading font-bold text-sm text-white mt-0.5">เมืองเก่า &amp; เดอะบันด์</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">อวี้หยวน • หนานจิง • ไว่ทาน</div>
+          </button>
+          <button onclick="jumpToDay('2')" class="text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+            <div class="text-[11px] font-heading font-bold text-amber-300">DAY 2</div>
+            <div class="font-heading font-bold text-sm text-white mt-0.5">สายอาร์ต &amp; ลู่เจียจุ่ย</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">อู่คัง • อันฝู • ซินเทียนตี้ • ผู่ตง</div>
+          </button>
+          <button onclick="jumpToDay('3')" class="text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+            <div class="text-[11px] font-heading font-bold text-amber-300">DAY 3</div>
+            <div class="font-heading font-bold text-sm text-white mt-0.5">Disneyland เต็มวัน</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Zootopia • TRON (+ทางเลือก B)</div>
+          </button>
+          <button onclick="jumpToDay('4')" class="text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+            <div class="text-[11px] font-heading font-bold text-amber-300">DAY 4</div>
+            <div class="font-heading font-bold text-sm text-white mt-0.5">จูเจียเจี่ยว &amp; นอร์ทบันด์</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">เมืองโบราณ • 1000 Trees • M50</div>
+          </button>
+          <button onclick="jumpToDay('5')" class="text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+            <div class="text-[11px] font-heading font-bold text-amber-300">DAY 5</div>
+            <div class="font-heading font-bold text-sm text-white mt-0.5">วัดจิ้งอัน &amp; กลับไทย</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Roastery • ช้อปของฝาก • PVG</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- =======================================================
+         ส่วนที่ 1: คู่มือการเดินทางอย่างละเอียดในเซี่ยงไฮ้ (สำหรับ 4 คน)
+         ======================================================= -->
+    <section id="sec-overview" class="content-section space-y-8">
+      <div class="border-b-2 border-slate-200 pb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 1</span>
+        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">คู่มือการเดินทางอย่างละเอียดในเซี่ยงไฮ้ (สำหรับ 4 คน)</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">เปรียบเทียบวิธีเข้าเมืองจากสนามบินผู่ตง (PVG) การเดินทางในเมือง แอปพลิเคชันที่ต้องมี และงบประมาณคร่าวๆ</p>
+      </div>
+
+      <!-- เปรียบเทียบ 3 วิธีเข้าเมืองจากสนามบินผู่ตง (PVG) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- วิธีที่ 1: Maglev -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between print-avoid-break">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-heading font-bold">วิธีที่ 1: เร็วที่สุด &amp; ได้ประสบการณ์</span>
+              <span class="text-2xl">⚡</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-[#0F172A]">รถไฟพลังแม่เหล็ก Maglev + Metro สาย 2</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li><strong>ระยะเวลา:</strong> นั่ง Maglev เพียง <strong>8 นาที</strong> ถึงสถานี Longyang Road แล้วต่อ Metro สาย 2 เข้าเมืองอีก ~20 นาที</li>
+              <li><strong>ค่าโดยสาร:</strong> 50 หยวน/คน (<strong>ลดเหลือ 40 หยวน</strong> เมื่อแสดงบอร์ดดิ้งพาสวันเดียวกัน) + Metro ~4 หยวน</li>
+              <li><strong>ข้อดี:</strong> สัมผัสความเร็วสูงสุด 300–430 กม./ชม. ไม่ต้องกลัวรถติด</li>
+              <li><strong>ข้อควรรู้:</strong> ต้องลากกระเป๋าเปลี่ยนขบวนที่สถานี Longyang Road</li>
+            </ul>
           </div>
-          <h1 class="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight max-w-4xl">
-            คู่มือเที่ยวญี่ปุ่น 5 วัน 4 คืน: <span class="text-goldjp">โตเกียว 3 คืน + นอนดูฟูจิคาวากุจิโกะ 1 คืน</span>
-          </h1>
-          <p class="text-sm sm:text-base text-white/90 mt-3 max-w-2xl leading-relaxed">
-            อัปเดตแพลนใหม่ให้ได้ตื่นเช้าชมภูเขาไฟฟูจิสะท้อนน้ำ แช่ออนเซ็นริมทะเลสาบคาวากุจิโกะ พร้อมทริคฝากกระเป๋าแบบไม่เหนื่อย ปุ่มนำทาง Google Maps ครบทุกจุด และคลังคำศัพท์เอาตัวรอด 64 ประโยค
-          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+Maglev+Longyang+Road+Station" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 พิกัดสถานี Longyang Road (Google Maps)
+          </a>
+        </div>
 
-          <!-- ป้ายสรุปทริป -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/20">
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/15">
-              <span class="text-[11px] text-sakura font-heading block">จำนวนผู้เดินทาง</span>
-              <span class="font-heading font-bold text-base sm:text-lg text-white">👫 2 คน (เดินทางคุ้ม &amp; สบาย)</span>
+        <!-- วิธีที่ 2: Metro สาย 2 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between print-avoid-break">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-heading font-bold">วิธีที่ 2: ประหยัดที่สุด &amp; ต่อเดียวถึง</span>
+              <span class="text-2xl">🚇</span>
             </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/15">
-              <span class="text-[11px] text-sakura font-heading block">รูปแบบที่พัก 4 คืน</span>
-              <span class="font-heading font-bold text-base sm:text-lg text-goldjp">🏨 โตเกียว (อุเอโนะ) 3 คืน + คาวากุจิโกะ 1 คืน</span>
+            <h3 class="font-heading font-bold text-lg text-[#0F172A]">รถไฟใต้ดิน Metro สาย 2 ยิงตรง</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li><strong>ระยะเวลา:</strong> ประมาณ <strong>60–70 นาที</strong> ถึงสถานี East Nanjing Road หรือ People's Square</li>
+              <li><strong>ค่าโดยสาร:</strong> เพียง <strong>7–8 หยวน/คน</strong> (~35–40 บาท)</li>
+              <li><strong>ข้อดี:</strong> ราคาถูกมาก สแกนคิวอาร์โค้ดผ่าน Alipay ขึ้นได้เลย ไม่ต้องเปลี่ยนสาย</li>
+              <li><strong>ข้อควรรู้:</strong> ช่วงเวลาเร่งด่วน (08:00–09:30 และ 17:30–19:30 น.) คนจะแน่นมาก</li>
+            </ul>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+Pudong+International+Airport" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 พิกัดสนามบินผู่ตง PVG (Google Maps)
+          </a>
+        </div>
+
+        <!-- วิธีที่ 3: DiDi 6 ที่นั่ง -->
+        <div class="bg-gradient-to-b from-[#FEF2F2] to-white rounded-3xl border-2 border-[#C81D25] shadow-sm p-6 flex flex-col justify-between print-avoid-break">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-bold">วิธีที่ 3: แนะนำที่สุดสำหรับ 4 คน!</span>
+              <span class="text-2xl">🚐</span>
             </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/15">
-              <span class="text-[11px] text-sakura font-heading block">งบประมาณโดยประมาณ (ต่อคน)</span>
-              <span class="font-heading font-bold text-base sm:text-lg text-white">💰 ~29,900 – 46,500 บาท/คน</span>
-            </div>
+            <h3 class="font-heading font-bold text-lg text-[#0F172A]">เรียกรถ DiDi แบบ 6 ที่นั่ง (Six-Seater)</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              <li><strong>ระยะเวลา:</strong> ประมาณ <strong>45–60 นาที</strong> ส่งตรงถึงหน้าประตูโรงแรม</li>
+              <li><strong>ค่าโดยสาร:</strong> รวมประมาณ <strong>160–220 หยวน</strong> (หาร 4 คน ตกคนละเพียง ~200–270 บาท!)</li>
+              <li><strong>ข้อดี:</strong> วางกระเป๋าเดินทางใบใหญ่ 4 ใบได้สบาย ไม่ต้องเหนื่อยลากกระเป๋าขึ้น-ลงสถานีรถไฟใต้ดิน</li>
+              <li><strong>วิธีเรียก:</strong> กดเรียกผ่านมินิโปรแกรม DiDi ในแอป Alipay และเดินไปรอที่จุดรับรถ E-Hailing ในอาคารจอดรถสนามบิน</li>
+            </ul>
+          </div>
+          <div class="mt-4 p-2.5 rounded-xl bg-[#0F172A] text-amber-300 text-xs text-center font-heading font-medium">
+            💡 คุ้มค่าและสบายที่สุดทั้งขาไปและขากลับสำหรับกลุ่ม 4 คน
           </div>
         </div>
       </div>
-    </header>
 
-    <!-- พื้นที่เนื้อหาหลัก -->
-    <div class="p-4 sm:p-8 lg:p-10 space-y-14">
-
-      <!-- =========================================================
-           ส่วนที่ 1: ที่พักแนะนำ 2 โซน + ทริคจัดการกระเป๋า
-           ========================================================= -->
-      <section id="section-stay" class="scroll-mt-20 space-y-6">
-        <div>
-          <span class="font-heading text-xs font-bold tracking-widest text-vermilion uppercase">SECTION 01 • ACCOMMODATION &amp; LUGGAGE HACK</span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-indigojp mt-1">ที่พักแนะนำ 2 โซน + ทริคจัดการกระเป๋า</h2>
-        </div>
-        <div class="jp-rule rounded-full"></div>
-
-        <!-- การ์ดทริคสำคัญ: ทริคฝากกระเป๋าแบบไม่เหนื่อย -->
-        <div class="avoid-break bg-gradient-to-r from-[#FFF5E8] to-[#FAF6F0] border-2 border-goldjp rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-goldjp text-indigojp flex items-center justify-center text-2xl flex-shrink-0 shadow">🧳</div>
-          <div>
-            <span class="inline-block bg-vermilion text-white font-heading text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">ทริคสำคัญสำหรับแพลนนี้</span>
-            <h3 class="font-heading text-lg sm:text-xl font-bold text-indigojp">ทริคฝากกระเป๋าแบบไม่เหนื่อย (ไม่ต้องลากกระเป๋าใหญ่ไปฟูจิ)</h3>
-            <p class="text-sm sm:text-base text-gray-700 mt-1.5 leading-relaxed">
-              จองโรงแรมเดิมที่ <strong>ย่านอุเอโนะ</strong> สำหรับ <strong>คืนที่ 1–2 และคืนที่ 4</strong> เช้าวันที่ 3 ให้เช็กเอาต์แล้ว <strong>ฝากกระเป๋าใบใหญ่ไว้ที่ล็อบบี้โรงแรมเดิมฟรี</strong> (แจ้งพนักงานว่าจะกลับมาพักคืนพรุ่งนี้) จากนั้นจัดชุดสำหรับ 1 คืนใส่เป้หรือกระเป๋าใบเล็กไปคาวากุจิโกะ จะขึ้นรถบัสและเดินเที่ยวได้สบายกว่าการลากกระเป๋าใหญ่เยอะมากครับ
-            </p>
-          </div>
-        </div>
-
-        <!-- แท็บสลับดูที่พัก 2 โซน -->
-        <div class="no-print flex flex-wrap gap-2">
-          <button onclick="switchHotelZone('fuji')" id="btn-zone-fuji" class="px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-vermilion text-white shadow transition cursor-pointer">
-            🗻 โซน A: ที่พักค้างคืนวิวฟูจิ คาวากุจิโกะ (คืนที่ 3) — 5 แห่ง
-          </button>
-          <button onclick="switchHotelZone('tokyo')" id="btn-zone-tokyo" class="px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-white hover:bg-sakura/50 text-indigojp border border-[#E4DDD2] transition cursor-pointer">
-            🗼 โซน B: ที่พักโตเกียว ย่านอุเอโนะ &amp; อาซากุสะ (คืนที่ 1, 2, 4) — 4 แห่ง
-          </button>
-        </div>
-
-        <!-- โซน A: ที่พักคาวากุจิโกะ 5 แห่ง -->
-        <div id="zone-fuji" class="print-show space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-heading text-lg sm:text-xl font-bold text-indigojp">🗻 โซน A: ที่พักค้างคืนวิวฟูจิ คาวากุจิโกะ (คืนที่ 3)</h3>
-            <span class="text-xs font-heading text-matcha bg-matcha/10 px-3 py-1 rounded-full font-semibold">ฝั่งเหนือของทะเลสาบ (North Shore) วิวสวยและเห็นฟูจิสะท้อนน้ำชัดที่สุด</span>
-          </div>
-          <div id="fuji-hotels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-
-        <!-- โซน B: ที่พักโตเกียว 4 แห่ง -->
-        <div id="zone-tokyo" class="hidden print-show space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-heading text-lg sm:text-xl font-bold text-indigojp">🗼 โซน B: ที่พักโตเกียว ย่านอุเอโนะ &amp; อาซากุสะ (คืนที่ 1, 2 และ 4)</h3>
-            <span class="text-xs font-heading text-indigojp bg-indigojp/10 px-3 py-1 rounded-full font-semibold">นั่ง Keisei Skyliner ต่อเดียวจากนาริตะ ฝากกระเป๋าใบใหญ่สะดวก</span>
-          </div>
-          <div id="tokyo-hotels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           ส่วนที่ 2: การเตรียมบัตรเดินทาง (4 การ์ดชัดเจน)
-           ========================================================= -->
-      <section id="section-transit" class="scroll-mt-20 space-y-6 avoid-break">
-        <div>
-          <span class="font-heading text-xs font-bold tracking-widest text-vermilion uppercase">SECTION 02 • ESSENTIAL TRANSIT PASSES</span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-indigojp mt-1">การเตรียมบัตรเดินทาง (ครบทั้งโตเกียวและฟูจิ)</h2>
-        </div>
-        <div class="jp-rule rounded-full"></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- การ์ด 1 -->
-          <div class="bg-white rounded-2xl p-5 border border-[#E4DDD2] shadow-sm flex flex-col justify-between">
-            <div>
-              <span class="inline-block bg-matcha/15 text-matcha font-heading text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">1. บัตรเติมเงินหลัก</span>
-              <h3 class="font-heading font-bold text-indigojp text-base mb-1.5">IC Card (Suica / Welcome Suica / Pasmo)</h3>
-              <p class="text-sm text-gray-700 leading-relaxed">
-                ใช้ iPhone กดเพิ่มบัตร <strong>Suica บน Apple Wallet</strong> แล้วเติมเงินผ่านบัตร Travel Card ได้ทันที ใช้แตะขึ้นรถไฟ รถบัส และจ่ายในร้านสะดวกซื้อได้ทั่วญี่ปุ่น
+      <!-- การเดินทางในเมือง + แอปที่ต้องติดตั้ง -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- การเดินทางในเมือง -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <h3 class="font-heading font-bold text-lg text-[#0F172A] flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-[#C81D25]"></span>
+            คู่มือการเดินทางในเมืองเซี่ยงไฮ้
+          </h3>
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="font-heading font-bold text-[#0F172A]">🚇 รถไฟฟ้า Metro สายหลักที่ใช้ในทริปนี้</div>
+              <ul class="mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                <li>• <strong class="text-emerald-700">สาย 2 (สีเขียว):</strong> สนามบินผู่ตง, ลู่เจียจุ่ย, หนานจิงตะวันออก/ตะวันตก, วัดจิ้งอัน</li>
+                <li>• <strong class="text-purple-700">สาย 10 (สีม่วงอ่อน):</strong> สวนอวี้หยวน, ซินเทียนตี้, ตึกอู่คัง (Jiao Tong Univ.)</li>
+                <li>• <strong class="text-red-800">สาย 11 (สีแดงเลือดหมู):</strong> ยิงตรงสู่ <strong>เซี่ยงไฮ้ดิสนีย์แลนด์ (Disney Resort)</strong></li>
+                <li>• <strong class="text-pink-600">สาย 13 (สีชมพู):</strong> ย่านซินเทียนตี้, อาคาร Tian An 1000 Trees (Jiangning Rd)</li>
+                <li>• <strong class="text-amber-700">สาย 17 (สีน้ำตาลอ่อน):</strong> ต่อจากสาย 2 ที่ Hongqiao Railway Station ไป <strong>เมืองโบราณจูเจียเจี่ยว</strong></li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="font-heading font-bold text-amber-900">⛴️ เรือข้ามฟากแม่น้ำหวงผู่ 2 หยวน (Jinling East Rd Ferry)</div>
+              <p class="text-xs sm:text-sm text-amber-800 mt-1">
+                สแกน Alipay แค่ 2 หยวน (~10 บาท) ข้ามจากฝั่งไว่ทานไปฝั่งผู่ตง (Dongchang Rd Ferry) ใช้เวลา 10 นาที ได้ชมวิวตึกระฟ้ากลางแม่น้ำสุดคุ้ม
               </p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-gray-100 text-xs font-heading font-semibold text-matcha">✓ สะดวกที่สุด ไม่ต้องต่อแถวซื้อตั๋ว</div>
-          </div>
-
-          <!-- การ์ด 2 -->
-          <div class="bg-white rounded-2xl p-5 border border-[#E4DDD2] shadow-sm flex flex-col justify-between">
-            <div>
-              <span class="inline-block bg-indigojp/15 text-indigojp font-heading text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">2. เข้า-ออกสนามบิน</span>
-              <h3 class="font-heading font-bold text-indigojp text-base mb-1.5">Keisei Skyliner (นาริตะ – อุเอโนะ)</h3>
-              <p class="text-sm text-gray-700 leading-relaxed">
-                รถไฟด่วนวิ่งตรงจากสนามบินนาริตะถึงสถานี <strong>Keisei-Ueno ใน 41 นาที</strong> ที่นั่งกว้างวางกระเป๋าใหญ่ได้สบาย (เที่ยวละ ~2,580 เยน)
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="font-heading font-bold text-[#0F172A]">🚕 การเรียกรถ DiDi ในเมือง (4 คนคุ้มมาก)</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                ระยะทางในเมือง 3–6 กม. ค่าโดยสารประมาณ 18–30 หยวน หาร 4 ตกคนละ 20–35 บาทเท่านั้น ประหยัดแรงเดินได้ดีมาก
               </p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-gray-100 text-xs font-heading font-semibold text-indigojp">✓ แนะนำซื้อแพ็กเกจคู่ Subway Ticket</div>
-          </div>
-
-          <!-- การ์ด 3 -->
-          <div class="bg-white rounded-2xl p-5 border border-[#E4DDD2] shadow-sm flex flex-col justify-between">
-            <div>
-              <span class="inline-block bg-vermilion/15 text-vermilion font-heading text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">3. เที่ยวในเมืองสุดคุ้ม</span>
-              <h3 class="font-heading font-bold text-indigojp text-base mb-1.5">Tokyo Subway Ticket (48 / 72 ชม.)</h3>
-              <p class="text-sm text-gray-700 leading-relaxed">
-                ราคา <strong>1,200 / 1,500 เยน</strong> ขึ้นรถไฟใต้ดิน Tokyo Metro และ Toei ได้ไม่จำกัดเที่ยว คุ้มมากสำหรับใช้วันที่ 1–2 และวันที่ 5
-              </p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-gray-100 text-xs font-heading font-semibold text-vermilion">✓ นั่งเกิน 4 เที่ยวต่อวันก็คุ้มแล้ว</div>
-          </div>
-
-          <!-- การ์ด 4 -->
-          <div class="bg-white rounded-2xl p-5 border border-[#E4DDD2] shadow-sm flex flex-col justify-between">
-            <div>
-              <span class="inline-block bg-goldjp/20 text-indigojp font-heading text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">4. เดินทางโซนฟูจิ</span>
-              <h3 class="font-heading font-bold text-indigojp text-base mb-1.5">รถบัสด่วน Busta Shinjuku + Red Line</h3>
-              <p class="text-sm text-gray-700 leading-relaxed">
-                จองรถบัสด่วน <strong>Busta Shinjuku – Kawaguchiko</strong> ล่วงหน้า (หรือรถไฟ Fuji Excursion) และใช้รถบัส <strong>Red Line</strong> (แตะ Suica ได้) เที่ยวรอบทะเลสาบ
-              </p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-gray-100 text-xs font-heading font-semibold text-goldjp">✓ แนะนำจองรถบัสไป-กลับล่วงหน้า</div>
           </div>
         </div>
-      </section>
 
-      <!-- =========================================================
-           ส่วนที่ 3: แพลนเที่ยว 5 วัน 4 คืนฉบับอัปเดต + GOOGLE MAPS
-           ========================================================= -->
-      <section id="section-itinerary" class="scroll-mt-20 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="font-heading text-xs font-bold tracking-widest text-vermilion uppercase">SECTION 03 • 5 DAYS 4 NIGHTS INTERACTIVE ITINERARY</span>
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-indigojp mt-1">แพลนเที่ยว 5 วัน 4 คืน (พร้อมภาพจริง &amp; Google Maps)</h2>
-            <p class="text-sm text-gray-600 mt-1">กรองดูทีละวันได้ทันที กดปุ่ม <strong>“เปิด Google Maps”</strong> ที่แต่ละจุด หรือกด <strong>“เปิดเส้นทางรวมทั้งวัน”</strong> ที่หัวข้อประจำวัน</p>
-          </div>
-
-          <!-- แถบกรองดูทีละวัน -->
-          <div id="day-filter-bar" class="no-print flex flex-wrap gap-1.5"></div>
-        </div>
-        <div class="jp-rule rounded-full"></div>
-
-        <!-- คอนเทนเนอร์แพลน 5 วัน -->
-        <div id="itinerary-container" class="space-y-8"></div>
-      </section>
-
-      <!-- =========================================================
-           ส่วนที่ 4: สรุปประมาณการค่าใช้จ่ายต่อคน (พร้อมกราฟ SVG)
-           ========================================================= -->
-      <section id="section-budget" class="scroll-mt-20 space-y-6 avoid-break">
-        <div>
-          <span class="font-heading text-xs font-bold tracking-widest text-vermilion uppercase">SECTION 04 • BUDGET BREAKDOWN (PER PERSON)</span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-indigojp mt-1">สรุปประมาณการค่าใช้จ่ายต่อคน (อัปเดตงบค้างคืนฟูจิ)</h2>
-        </div>
-        <div class="jp-rule rounded-full"></div>
-
-        <div class="bg-white rounded-3xl p-5 sm:p-8 border border-[#E4DDD2] shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- กราฟโดนัท SVG เปรียบเทียบสัดส่วนค่าใช้จ่าย -->
-          <div class="lg:col-span-5 flex flex-col items-center justify-center">
-            <div class="relative w-56 h-56 sm:w-64 sm:h-64">
-              <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
-                <!-- วงแหวนพื้นหลัง -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#EFEAE1" stroke-width="26"/>
-                <!-- 1. ตั๋วเครื่องบิน ~39% (186.1) -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#1D3557" stroke-width="26"
-                        stroke-dasharray="186.1 477.5" stroke-dashoffset="0"/>
-                <!-- 2. ที่พัก 4 คืน ~25% (119.4) -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#C83E2B" stroke-width="26"
-                        stroke-dasharray="119.4 477.5" stroke-dashoffset="-186.1"/>
-                <!-- 3. อาหาร+คาเฟ่ ~20% (95.5) -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#4A7C59" stroke-width="26"
-                        stroke-dasharray="95.5 477.5" stroke-dashoffset="-305.5"/>
-                <!-- 4. เดินทางทั้งหมด ~11% (52.5) -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#C9973E" stroke-width="26"
-                        stroke-dasharray="52.5 477.5" stroke-dashoffset="-401.0"/>
-                <!-- 5. ค่าเข้าสถานที่+กระเช้า+eSIM ~5% (24.0) -->
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#7C98B3" stroke-width="26"
-                        stroke-dasharray="24.0 477.5" stroke-dashoffset="-453.5"/>
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                <span class="font-heading text-xs text-gray-500 font-semibold">งบประมาณรวม/คน</span>
-                <span class="font-heading text-xl sm:text-2xl font-extrabold text-vermilion leading-tight mt-0.5">29,900 –</span>
-                <span class="font-heading text-xl sm:text-2xl font-extrabold text-indigojp leading-tight">46,500 ฿</span>
-                <span class="text-[11px] text-gray-500 mt-1">(ไม่รวมช้อปปิ้งส่วนตัว)</span>
+        <!-- เช็กลิสต์แอปพลิเคชัน + สรุปงบประมาณ -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- เช็กลิสต์ 5 แอป -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <h3 class="font-heading font-bold text-lg text-[#0F172A] mb-3 flex items-center gap-2">
+              📱 เช็กลิสต์ 5 แอปพลิเคชันที่ต้องติดตั้งก่อนบิน
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
+                <div class="font-heading font-bold text-blue-900">1. Alipay (สำคัญที่สุด)</div>
+                <p class="text-xs text-blue-800 mt-0.5">ผูกบัตรไทย (YouTrip/Planet) สแกนจ่ายเงิน กด Transport เปิดคิวอาร์ขึ้น Metro และเรียก DiDi</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                <div class="font-heading font-bold text-emerald-900">2. Amap (Gaode Maps)</div>
+                <p class="text-xs text-emerald-800 mt-0.5">แผนที่นำทางแม่นยำที่สุดในจีน บอกทางออกสถานีรถไฟใต้ดินและเวลาเดินเท้าชัดเจน</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-green-50 border border-green-100">
+                <div class="font-heading font-bold text-green-900">3. WeChat</div>
+                <p class="text-xs text-green-800 mt-0.5">ใช้สแกนเมนูสั่งอาหารในร้านอาหารจีน จองคิวร้านดัง และสำรองจ่ายเงิน</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-purple-50 border border-purple-100">
+                <div class="font-heading font-bold text-purple-900">4. MetroMan</div>
+                <p class="text-xs text-purple-800 mt-0.5">ดูแผนผังรถไฟฟ้าเซี่ยงไฮ้ภาษาอังกฤษแบบออฟไลน์ คำนวณค่าโดยสารและจุดเปลี่ยนสาย</p>
+              </div>
+              <div class="sm:col-span-2 p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="font-heading font-bold text-amber-900">5. Shanghai Disney Resort App</div>
+                <p class="text-xs text-amber-800 mt-0.5">จำเป็นมากสำหรับวันที่ 3 ใช้ผูกตั๋ว เช็กเวลารอคิวเครื่องเล่นแบบเรียลไทม์ และกดซื้อบัตรลัดคิว (DPA)</p>
               </div>
             </div>
-            <!-- คำอธิบายสีกราฟ -->
-            <div class="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mt-4 text-xs font-heading">
-              <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-indigojp inline-block"></i>ตั๋วเครื่องบิน 39%</span>
-              <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-vermilion inline-block"></i>ที่พัก 4 คืน 25%</span>
-              <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-matcha inline-block"></i>อาหาร 20%</span>
-              <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-goldjp inline-block"></i>เดินทาง 11%</span>
-              <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#7C98B3] inline-block"></i>ตั๋วเข้าชม/eSIM 5%</span>
+          </div>
+
+          <!-- ตารางงบประมาณคร่าวๆ -->
+          <div class="bg-[#0F172A] text-white rounded-3xl p-6 shadow-sm">
+            <h3 class="font-heading font-bold text-base sm:text-lg text-amber-300 mb-3">💰 ตารางประมาณการงบประมาณต่อคน (หาร 4 คน)</h3>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <div class="flex justify-between py-1 border-b border-white/10">
+                <span class="text-slate-300">ตั๋วเครื่องบินไป-กลับ กรุงเทพฯ–เซี่ยงไฮ้ (PVG)</span>
+                <span class="font-heading font-semibold">7,000 – 11,000 บ.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/10">
+                <span class="text-slate-300">ที่พัก 4 คืน (หาร 4 คน)</span>
+                <span class="font-heading font-semibold">3,200 – 4,800 บ.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/10">
+                <span class="text-slate-300">ตั๋ว Shanghai Disneyland + ค่าเข้าสวน/ล่องเรือ</span>
+                <span class="font-heading font-semibold">2,800 – 3,500 บ.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/10">
+                <span class="text-slate-300">ค่าอาหาร คาเฟ่ และสตรีทฟู้ด 5 วัน</span>
+                <span class="font-heading font-semibold">3,500 – 4,200 บ.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/10">
+                <span class="text-slate-300">ค่าเดินทางในเมือง (Metro + เรือ + DiDi หาร 4)</span>
+                <span class="font-heading font-semibold">1,500 – 1,500 บ.</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs text-slate-300">รวมงบประมาณเฉลี่ยต่อท่าน</span>
+              <span class="font-heading font-extrabold text-lg text-amber-300">18,000 – 25,000 บาท</span>
             </div>
           </div>
-
-          <!-- ตารางรายละเอียดค่าใช้จ่าย -->
-          <div class="lg:col-span-7 overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b-2 border-indigojp text-indigojp font-heading">
-                  <th class="py-2.5 pr-3">รายการค่าใช้จ่าย</th>
-                  <th class="py-2.5 px-3 whitespace-nowrap">งบประมาณ/คน</th>
-                  <th class="py-2.5 pl-3">รายละเอียด</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-200">
-                <tr>
-                  <td class="py-3 pr-3 font-heading font-semibold text-indigojp">✈️ ตั๋วเครื่องบินไป-กลับ</td>
-                  <td class="py-3 px-3 font-heading font-bold text-vermilion whitespace-nowrap">12,000 – 18,000 ฿</td>
-                  <td class="py-3 pl-3 text-gray-600 text-xs sm:text-sm">จองล่วงหน้า 2–3 เดือน (ช่วงโลว์ซีซั่นอาจได้ถูกกว่านี้)</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-3 font-heading font-semibold text-indigojp">🏨 ที่พักโตเกียว 3 คืน + คาวากุจิโกะ 1 คืน</td>
-                  <td class="py-3 px-3 font-heading font-bold text-vermilion whitespace-nowrap">6,500 – 12,500 ฿</td>
-                  <td class="py-3 pl-3 text-gray-600 text-xs sm:text-sm">หาร 2 คน (ขึ้นอยู่กับระดับโรงแรม/เรียวกังวิวฟูจิ)</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-3 font-heading font-semibold text-indigojp">🚆 ค่าเดินทางทั้งหมด</td>
-                  <td class="py-3 px-3 font-heading font-bold text-vermilion whitespace-nowrap">3,800 – 4,800 ฿</td>
-                  <td class="py-3 pl-3 text-gray-600 text-xs sm:text-sm">Skyliner ไป-กลับ + บัสฟูจิ + Red Line + รถไฟในเมือง</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-3 font-heading font-semibold text-indigojp">🍜 อาหารและคาเฟ่ (5 วัน)</td>
-                  <td class="py-3 px-3 font-heading font-bold text-vermilion whitespace-nowrap">6,000 – 9,000 ฿</td>
-                  <td class="py-3 pl-3 text-gray-600 text-xs sm:text-sm">เฉลี่ยวันละ 1,200–1,800 บ. (ทานร้านดังสลับร้านทั่วไป)</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-3 font-heading font-semibold text-indigojp">🎟️ ค่าเข้าสถานที่ + กระเช้า + eSIM</td>
-                  <td class="py-3 px-3 font-heading font-bold text-vermilion whitespace-nowrap">1,600 – 2,200 ฿</td>
-                  <td class="py-3 pl-3 text-gray-600 text-xs sm:text-sm">Shibuya Sky + กระเช้าคาจิคาจิ + eSIM 5 วัน</td>
-                </tr>
-                <tr class="bg-cream font-heading">
-                  <td class="py-3.5 px-3 font-extrabold text-indigojp rounded-l-xl">💰 รวมโดยประมาณ (ต่อคน)</td>
-                  <td class="py-3.5 px-3 font-extrabold text-vermilion text-base whitespace-nowrap">29,900 – 46,500 ฿</td>
-                  <td class="py-3.5 px-3 text-xs text-indigojp font-semibold rounded-r-xl">ครบทั้งโตเกียวและนอนแช่ออนเซ็นดูฟูจิ</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =========================================================
-           ส่วนที่ 5: คลังคำพูดภาษาญี่ปุ่นเอาตัวรอด (64 ประโยค 9 หมวดหมู่)
-           ========================================================= -->
-      <section id="section-phrases" class="scroll-mt-20 space-y-6">
+    <!-- =======================================================
+         ส่วนที่ 2: โซนที่พักแนะนำสำหรับ 4 คน (4 โซนยอดนิยม)
+         ======================================================= -->
+    <section id="sec-hotels" class="content-section space-y-8">
+      <div class="border-b-2 border-slate-200 pb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 2</span>
+        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">โซนที่พักแนะนำสำหรับ 4 คน (ราคาไม่แรง คุ้มค่า เดินทางสะดวก)</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">เปรียบเทียบ 4 ทำเลยอดนิยมในเซี่ยงไฮ้ที่ใกล้รถไฟฟ้าจุดตัด เดินทางไปทุกแลนด์มาร์กได้สะดวก</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- โซน 1 -->
+        <div class="bg-white rounded-3xl border-2 border-red-100 shadow-sm p-6 flex flex-col justify-between space-y-4 print-avoid-break">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-bold">โซน 1 • ยอดนิยมอันดับ 1</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-heading font-bold">~700–1,125 บ./คน/คืน</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-[#0F172A]">ถนนหนานจิงตะวันออก / จัตุรัสประชาชน</h3>
+            <div class="text-xs text-slate-500 font-medium">East Nanjing Road / People's Square • Metro สาย 1, 2, 8, 10</div>
+            <div class="p-3.5 rounded-2xl bg-[#FEF2F2] border border-red-100">
+              <div class="font-heading font-bold text-sm text-[#991B1B]">🏨 โรงแรมแนะนำ: Weiting Hotel / Jinjiang Inn Select</div>
+              <div class="text-xs text-slate-700 mt-1">ราคาประมาณ <strong>2,800–4,500 บาท/คืน</strong> (สำหรับ 2 ห้องคู่ พัก 4 คน)</div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>จุดเด่น:</strong> ใจกลางแหล่งท่องเที่ยว เดินไปเดอะบันด์และถนนคนเดินหนานจิงได้สบาย ร้านอาหารเปิดดึก รถไฟฟ้าสาย 2 เชื่อมตรงจากสนามบินผู่ตง
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=East+Nanjing+Road+Shanghai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#C81D25] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 เปิดพิกัดโซนถนนหนานจิงตะวันออก (Google Maps)
+          </a>
+        </div>
+
+        <!-- โซน 2 -->
+        <div class="bg-white rounded-3xl border-2 border-amber-100 shadow-sm p-6 flex flex-col justify-between space-y-4 print-avoid-break">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#D97706] text-white text-xs font-heading font-bold">โซน 2 • ห้อง Loft 4 คนในห้องเดียว</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-heading font-bold">~675–875 บ./คน/คืน</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-[#0F172A]">ย่านจิ้งอัน (Jing'an District)</h3>
+            <div class="text-xs text-slate-500 font-medium">Jing'an Temple • Metro สาย 2, 7, 14</div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="font-heading font-bold text-sm text-amber-900">🏨 โรงแรมแนะนำ: Waiting Century Hotel (Jing'an)</div>
+              <div class="text-xs text-slate-700 mt-1">ราคาประมาณ <strong>2,700–3,500 บาท/คืน</strong> (ห้อง Loft 2 ชั้น พักครบ 4 คน)</div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>จุดเด่น:</strong> บรรยากาศโมเดิร์น สะอาด ปลอดภัย ใกล้คาเฟ่ย่านอู่คัง-อันฝู และ Starbucks Reserve Roastery เหมาะกับแก๊งเพื่อนที่อยากนอนรวมกัน
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Waiting+Century+Hotel+Shanghai+Jing'an" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#D97706] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 เปิดพิกัด Waiting Century Hotel (Google Maps)
+          </a>
+        </div>
+
+        <!-- โซน 3 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between space-y-4 print-avoid-break">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-heading font-bold">โซน 3 • ใกล้เมืองเก่า &amp; ท่าเรือ</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-heading font-bold">~950–1,250 บ./คน/คืน</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-[#0F172A]">ย่านสวนอวี้หยวน (Yuyuan Garden)</h3>
+            <div class="text-xs text-slate-500 font-medium">Yuyuan Garden • Metro สาย 10, 14</div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="font-heading font-bold text-sm text-slate-900">🏨 โรงแรมแนะนำ: Ji Hotel (Shanghai Yuyuan Garden)</div>
+              <div class="text-xs text-slate-700 mt-1">ราคาประมาณ <strong>3,800–5,000 บาท/คืน</strong> (สำหรับ 2 ห้องคู่)</div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>จุดเด่น:</strong> โรงแรมเครือ Huazhu มาตรฐานสะอาดมาก มีกลิ่นหอมชาขาวเป็นเอกลักษณ์ ใกล้ตลาดร้อยปี ท่าเรือข้ามฟาก 2 หยวน และเดินไปเดอะบันด์ได้
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Ji+Hotel+Shanghai+Yuyuan+Garden" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 เปิดพิกัด Ji Hotel Yuyuan Garden (Google Maps)
+          </a>
+        </div>
+
+        <!-- โซน 4 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between space-y-4 print-avoid-break">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-slate-700 text-white text-xs font-heading font-bold">โซน 4 • สายคาเฟ่ &amp; ไลฟ์สไตล์</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-heading font-bold">~900–1,300 บ./คน/คืน</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-[#0F172A]">ย่านซินเทียนตี้ / ถนนหวยไห่</h3>
+            <div class="text-xs text-slate-500 font-medium">Xintiandi / Huaihai Rd • Metro สาย 1, 10, 13</div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="font-heading font-bold text-sm text-slate-900">🏨 โรงแรมแนะนำ: Campanile / Atour Hotel</div>
+              <div class="text-xs text-slate-700 mt-1">ราคาประมาณ <strong>3,600–5,200 บาท/คืน</strong> (สำหรับ 2 ห้องคู่)</div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>จุดเด่น:</strong> ย่านสุดชิคที่รวมร้านแฟชั่น ร้านอาหารบรรยากาศดี และคาเฟ่ดัง เดินทางเชื่อมต่อไปทั้งย่านสัมปทานฝรั่งเศสและเถียนจื่อฝางง่ายมาก
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Xintiandi+Shanghai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 เปิดพิกัดย่านซินเทียนตี้ (Google Maps)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ส่วนที่ 3: แผนการเดินทางละเอียด 5 วัน 4 คืน (Day 1 – Day 5)
+         ======================================================= -->
+    <section id="sec-itinerary" class="content-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-slate-200 pb-4">
         <div>
-          <span class="font-heading text-xs font-bold tracking-widest text-vermilion uppercase">SECTION 05 • JAPANESE SURVIVAL PHRASEBOOK (64 PHRASES)</span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-indigojp mt-1">คลังคำพูดภาษาญี่ปุ่นเอาตัวรอด (64 ประโยค 9 หมวดหมู่)</h2>
-          <p class="text-sm text-gray-600 mt-1">เพิ่มหมวดใหม่ <strong>“เรียวกัง &amp; ออนเซ็น”</strong> กดฟังเสียงญี่ปุ่น คัดลอก หรือกด <strong>“ขยายเต็มจอ”</strong> เพื่อยื่นให้พนักงานญี่ปุ่นอ่านได้ทันที</p>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 3</span>
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">แผนการเดินทางละเอียด 5 วัน 4 คืน</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">พร้อมภาพสถานที่จริง (คลิกที่ภาพเพื่อขยายใหญ่) ทางออกรถไฟฟ้า และลิงก์ Google Maps ทุกจุด</p>
         </div>
-        <div class="jp-rule rounded-full"></div>
 
-        <!-- ช่องค้นหาและแท็บกรอง 9 หมวดหมู่ -->
-        <div class="no-print bg-white rounded-2xl p-4 border border-[#E4DDD2] shadow-sm space-y-3">
-          <div class="relative">
-            <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-400">🔍</span>
-            <input type="text" id="phrase-search" oninput="filterPhrases()" placeholder="ค้นหาคำศัพท์ เช่น ออนเซ็น, ยูกาตะ, ฝากกระเป๋า, คาวากุจิโกะ, Tax-Free, เช็กบิล..."
-                   class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-indigojp focus:outline-none text-sm sm:text-base">
+        <!-- ปุ่มกรองรายวัน -->
+        <div id="dayFilterPills" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button data-day="all" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-[#0F172A] text-white transition-all">ทั้ง 5 วัน</button>
+          <button data-day="1" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-red-50 transition-all">Day 1</button>
+          <button data-day="2" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-red-50 transition-all">Day 2</button>
+          <button data-day="3" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-amber-50 transition-all">Day 3</button>
+          <button data-day="4" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Day 4</button>
+          <button data-day="5" class="day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-all">Day 5</button>
+        </div>
+      </div>
+
+      <!-- Container เรนเดอร์ไทม์ไลน์ 5 วัน -->
+      <div id="itineraryContainer" class="space-y-10"></div>
+    </section>
+
+    <!-- =======================================================
+         ส่วนที่ 4: รวมมิตรร้านอาหารเด็ด & 10 มุมถ่ายรูปมหาชน
+         ======================================================= -->
+    <section id="sec-highlights" class="content-section space-y-10">
+      <div class="border-b-2 border-slate-200 pb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 4</span>
+        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">รวมมิตรร้านอาหารเด็ด &amp; 10 มุมถ่ายรูปมหาชน</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">คัดร้านดังระดับตำนาน คาเฟ่ฮิต ของฝากห้ามพลาด และจุดถ่ายรูปแสงสวยที่สุดในเซี่ยงไฮ้</p>
+      </div>
+
+      <!-- ร้านอาหารแบ่ง 3 หมวด -->
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-heading font-bold text-xl text-[#0F172A]">🍜 ร้านอาหารเด็ดแบ่งตามหมวด</h3>
+          <div id="foodFilterPills" class="flex flex-wrap gap-1.5 no-print">
+            <button data-fcat="ทั้งหมด" class="food-pill px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-[#0F172A] text-white">ทั้งหมด</button>
+            <button data-fcat="ร้านดังระดับตำนาน" class="food-pill px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700">ร้านดังระดับตำนาน</button>
+            <button data-fcat="คาเฟ่และเบเกอรีฮิต" class="food-pill px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700">คาเฟ่และเบเกอรีฮิต</button>
+            <button data-fcat="สตรีทฟู้ดและของฝาก" class="food-pill px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-white border border-slate-200 text-slate-700">สตรีทฟู้ดและของฝาก</button>
           </div>
-          <div id="phrase-categories" class="flex flex-wrap gap-1.5"></div>
-          <div class="text-xs text-gray-500 font-heading" id="phrase-count-label">แสดงทั้งหมด 64 ประโยค</div>
         </div>
+        <div id="restaurantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
 
-        <!-- รายการการ์ดคำศัพท์ -->
-        <div id="phrases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
+      <!-- 10 มุมถ่ายรูปมหาชน -->
+      <div class="space-y-4">
+        <h3 class="font-heading font-bold text-xl text-[#0F172A]">📸 10 จุดถ่ายรูปสวยที่สุดในเซี่ยงไฮ้ &amp; เวลาแสงดีที่สุด</h3>
+        <div id="photoSpotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
 
-    </div>
+    <!-- =======================================================
+         ส่วนที่ 5: คลังคำศัพท์และประโยคภาษาจีนเอาตัวรอด (96 ประโยค 8 หมวด)
+         ======================================================= -->
+    <section id="sec-phrases" class="content-section space-y-6">
+      <div class="border-b-2 border-slate-200 pb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 5</span>
+        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">คลังประโยคภาษาจีนเอาตัวรอด (96 ประโยค ครบ 8 หมวด)</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">กด <strong>🔊 ฟังเสียง</strong> เพื่อฝึกออกเสียง กด <strong>📱 ขยายเต็มจอ</strong> เพื่อยื่นให้คนท้องถิ่นอ่าน หรือกด <strong>📋 คัดลอก</strong> ได้ทันที</p>
+      </div>
 
-    <!-- ส่วนท้ายกระดาษ -->
-    <footer class="bg-indigojp text-white/85 text-center py-6 px-6 text-xs sm:text-sm font-heading">
-      <p class="text-sakura font-medium">ขอให้เที่ยวญี่ปุ่น 5 วัน 4 คืน อย่างราบรื่น แช่ออนเซ็นอุ่นสบาย และตื่นมาเห็นภูเขาไฟฟูจิฟ้าใสเต็มตานะครับ 🗻♨️✨</p>
-      <p class="text-white/50 text-xs mt-1">คู่มือท่องเที่ยวโตเกียว 3 คืน + คาวากุจิโกะ 1 คืน • ภาษาไทยถูกต้องครบถ้วนพร้อมใช้งาน</p>
-    </footer>
+      <!-- ช่องค้นหา & แท็บหมวด -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 no-print">
+        <div class="relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input
+            id="phraseSearchInput"
+            type="text"
+            placeholder="ค้นหาประโยคภาษาไทย คำอ่าน หรือภาษาจีน เช่น ไม่เผ็ด, ผักชี, 4 คน, หวานน้อย, ดิสนีย์..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#C81D25] text-sm"
+          />
+        </div>
+        <div id="phraseCategoryPills" class="flex flex-wrap gap-1.5"></div>
+        <div id="phraseCountLabel" class="text-xs text-slate-500 font-medium"></div>
+      </div>
+
+      <!-- กริดแสดงประโยค -->
+      <div id="phrasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- =======================================================
+         ส่วนที่ 6: ศูนย์รวมลิงก์ Google Maps ทั้งทริป (30+ พิกัด)
+         ======================================================= -->
+    <section id="sec-maps" class="content-section space-y-6">
+      <div class="border-b-2 border-slate-200 pb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#C81D25] text-white text-xs font-heading font-semibold mb-2">ส่วนที่ 6</span>
+        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-[#0F172A]">ศูนย์รวมลิงก์ Google Maps ทั้งทริป (32 พิกัด)</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">รวมทุกพิกัดสำคัญแยกตามหมวดหมู่ กดเปิดในแท็บใหม่เพื่อดูตำแหน่งหรือบันทึกเก็บไว้ใน Google Maps ได้ทันที</p>
+      </div>
+
+      <div id="mapsHubGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
 
   </main>
 
+  <!-- Footer -->
+  <footer class="bg-[#0F172A] text-slate-400 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-2">
+      <div class="font-heading font-bold text-white text-base">อินโฟกราฟิกคู่มือท่องเที่ยว เซี่ยงไฮ้ 5 วัน 4 คืน (ฉบับสมบูรณ์สำหรับ 4 คน)</div>
+      <p class="text-xs">ขอให้เดินทางปลอดภัยและสนุกกับทริปเซี่ยงไฮ้ทั้ง 4 ท่าน • พิกัดทั้งหมดเชื่อมโยงไปยัง Google Maps โดยตรง</p>
+    </div>
+  </footer>
+
   <!-- =========================================================
-       หน้าต่างขยายเต็มจอ (SHOW STAFF MODAL)
+       MODAL 1: IMAGE LIGHTBOX (ขยายภาพสถานที่จริง)
        ========================================================= -->
-  <div id="fullscreen-modal" onclick="closeFullscreenModal()" class="no-print fixed inset-0 z-50 hidden bg-indigojp/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-cream border-4 border-vermilion rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative">
-      <button onclick="closeFullscreenModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-200 hover:bg-vermilion hover:text-white font-heading font-bold text-lg flex items-center justify-center transition cursor-pointer" aria-label="ปิดหน้าต่าง">✕</button>
-      <span id="modal-category" class="inline-block bg-indigojp text-white font-heading text-xs font-bold px-3 py-1 rounded-full mb-4">หมวดหมู่</span>
-      <p id="modal-thai" class="font-heading text-lg sm:text-2xl font-bold text-gray-700 mb-4">ความหมายภาษาไทย</p>
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E4DDD2] shadow-inner my-4">
-        <p id="modal-jp" class="font-heading text-3xl sm:text-5xl font-extrabold text-indigojp leading-snug break-words">日本語</p>
-        <p id="modal-reading" class="font-heading text-lg sm:text-2xl font-semibold text-vermilion mt-4">คำอ่านภาษาไทย</p>
+  <div id="imageLightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center text-xl font-bold transition-colors" aria-label="ปิด">✕</button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[72vh] object-contain bg-black" />
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 text-white">
+        <div>
+          <div id="lightboxTitle" class="font-heading font-bold text-base sm:text-lg"></div>
+          <div id="lightboxCaption" class="text-xs text-slate-300 mt-0.5"></div>
+        </div>
+        <a id="lightboxMapLink" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-heading font-semibold transition-colors">
+          📍 เปิดใน Google Maps
+        </a>
       </div>
-      <div class="flex flex-wrap justify-center gap-3 mt-6">
-        <button id="modal-speak-btn" class="inline-flex items-center gap-2 bg-matcha hover:opacity-90 text-white font-heading font-bold px-6 py-3 rounded-full shadow transition cursor-pointer">
-          🔊 ฟังเสียงภาษาญี่ปุ่น
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: SHOW LOCAL MODAL (ขยายภาษาจีนตัวใหญ่เต็มจอ)
+       ========================================================= -->
+  <div id="phraseModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhraseModal()">
+    <div class="relative max-w-xl w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-5" onclick="event.stopPropagation()">
+      <button onclick="closePhraseModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold" aria-label="ปิด">✕</button>
+      <div id="modalPhraseCat" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-heading font-semibold"></div>
+      <div id="modalPhraseZh" class="font-zh font-bold text-4xl sm:text-5xl text-[#0F172A] leading-snug break-words py-2"></div>
+      <div class="space-y-1">
+        <div id="modalPhrasePinyin" class="text-sm sm:text-base text-sky-700 font-medium"></div>
+        <div id="modalPhrasePhonetic" class="text-sm text-amber-700 font-heading font-semibold"></div>
+      </div>
+      <div class="pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-400 mb-1">ความหมายภาษาไทย</div>
+        <div id="modalPhraseTh" class="font-heading font-bold text-lg sm:text-xl text-[#0F172A]"></div>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="modalSpeakBtn" class="px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-heading font-semibold transition-colors">
+          🔊 ฟังเสียงภาษาจีน
         </button>
-        <button onclick="closeFullscreenModal()" class="inline-flex items-center gap-2 bg-indigojp hover:opacity-90 text-white font-heading font-bold px-6 py-3 rounded-full shadow transition cursor-pointer">
-          ปิดหน้าต่าง
+        <button id="modalCopyBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-heading font-semibold transition-colors">
+          📋 คัดลอกภาษาจีน
         </button>
       </div>
     </div>
   </div>
 
-  <!-- แถบแจ้งเตือนคัดลอก -->
-  <div id="toast-box" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-indigojp text-white font-heading text-sm px-5 py-2.5 rounded-full shadow-xl border border-goldjp">
-    คัดลอกข้อความเรียบร้อยแล้ว!
-  </div>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#0F172A] text-white text-xs sm:text-sm font-heading font-medium shadow-xl"></div>
 
   <!-- =========================================================
-       JAVASCRIPT: ข้อมูลโรงแรม + แพลน 5 วัน + คลังคำศัพท์ 64 ประโยค
+       JAVASCRIPT: ข้อมูลทั้งหมดและระบบอินเทอร์แอกทีฟ
        ========================================================= -->
   <script>
-    // 1. ข้อมูลที่พักแนะนำ 2 โซน
-    const fujiHotels = [
-      {
-        name: 'Kawaguchiko Station Inn',
-        badge: 'คุมงบ • ติดสถานี',
-        badgeColor: 'bg-matcha text-white',
-        price: '3,000 – 4,800 บาท/คืน',
-        desc: 'เดิน 1 นาทีจากสถานีรถไฟคาวากุจิโกะ มีบ่อออนเซ็นชั้นบนสุดมองเห็นวิวภูเขาไฟฟูจิ เดินทางง่ายไม่ต้องต่อรถเข้าที่พัก',
-        image: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Kawaguchiko+Station+Inn',
-        query: 'Kawaguchiko Station Inn Yamanashi'
-      },
-      {
-        name: 'Hotel Mystays Fuji Onsen Resort',
-        badge: 'คุ้มค่าสุด • ออนเซ็นกลางแจ้ง',
-        badgeColor: 'bg-vermilion text-white',
-        price: '4,500 – 6,800 บาท/คืน',
-        desc: 'ใกล้สถานี Fujikyu-Highland ห้องใหม่สไตล์โมเดิร์น สะอาด มีบ่อออนเซ็นกลางแจ้งหันหน้าเข้าหาภูเขาไฟฟูจิเต็มๆ',
-        image: 'https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Hotel+Mystays+Fuji+Onsen',
-        query: 'HOTEL MYSTAYS Fuji Onsen Resort'
-      },
-      {
-        name: 'Fuji Lake Hotel',
-        badge: 'ริมทะเลสาบ • รถรับ-ส่งฟรี',
-        badgeColor: 'bg-indigojp text-white',
-        price: '7,500 – 11,000 บาท/คืน',
-        desc: 'ทำเลริมทะเลสาบสงบ มีรถรับ-ส่งฟรีจากสถานี ห้องพักฝั่งภูเขาเห็นฟูจิชัดมาก บริการดีระดับพรีเมียม',
-        image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Fuji+Lake+Hotel',
-        query: 'Fuji Lake Hotel Kawaguchiko'
-      },
-      {
-        name: 'La Vista Fuji Kawaguchiko',
-        badge: 'ฝั่งเหนือ • ออนเซ็นส่วนตัวฟรี',
-        badgeColor: 'bg-goldjp text-indigojp',
-        price: '8,500 – 13,000 บาท/คืน',
-        desc: 'สไตล์รีสอร์ตยุโรปฝั่งเหนือ วิวฟูจิจากระเบียงห้อง มีบ่อออนเซ็นส่วนตัวให้เข้าฟรีไม่จำกัด เหมาะกับคู่รัก',
-        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80',
-        fallback: 'La+Vista+Fuji+Kawaguchiko',
-        query: 'La Vista Fuji Kawaguchiko'
-      },
-      {
-        name: 'Fuji Ginkei / Hotel New Century',
-        badge: 'เรียวกังตำนาน • รวมไคเซกิ',
-        badgeColor: 'bg-vermilion text-white',
-        price: '10,000 – 16,000 บาท/คืน',
-        desc: 'เรียวกังฝั่งเหนือริมน้ำ วิวฟูจิระดับตำนานแบบไม่มีอะไรบัง รวมอาหารเย็นชุดไคเซกิและอาหารเช้าครบจบ',
-        image: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Fuji+Ginkei+Kawaguchiko',
-        query: 'Fuji Ginkei Kawaguchiko'
-      }
-    ];
+    // ฟังก์ชันสร้าง Fallback สวยงามเมื่อรูปโหลดไม่ขึ้น (ไม่ให้เกิดรูปเสียเด็ดขาด)
+    function handleImgError(imgEl, label) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.style.display = 'none';
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#0F172A] via-[#991B1B] to-[#D97706] text-white';
+      fallback.innerHTML = `<div class="text-3xl mb-1.5">🏙️</div><div class="font-heading font-bold text-sm leading-snug">${label}</div><div class="text-[11px] text-amber-200 mt-1">Shanghai Landmark</div>`;
+      parent.insertBefore(fallback, parent.firstChild);
+    }
 
-    const tokyoHotels = [
+    // =========================================================
+    // 1. ข้อมูลแผนการเดินทาง 5 วัน 4 คืน (เซี่ยงไฮ้อย่างเดียว)
+    // =========================================================
+    const ITINERARY_DATA = [
       {
-        name: 'Hotel Sardonyx Ueno',
-        badge: 'อุเอโนะ • คุ้มสุด',
-        badgeColor: 'bg-vermilion text-white',
-        price: '2,200 – 3,500 บาท/คืน',
-        desc: 'เดิน 1 นาทีจากใต้ดิน Ueno-Hirokoji / 3 นาทีจาก JR Okachimachi ติดตลาดอาเมะโยโกะ ลากกระเป๋าสะดวกมาก',
-        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Hotel+Sardonyx+Ueno',
-        query: 'Hotel Sardonyx Ueno Tokyo'
-      },
-      {
-        name: 'Sotetsu Fresa Inn Ueno-Okachimachi',
-        badge: 'อุเอโนะ • มาตรฐานญี่ปุ่น',
-        badgeColor: 'bg-indigojp text-white',
-        price: '2,500 – 4,000 บาท/คืน',
-        desc: 'เดิน 1 นาทีจากใต้ดิน Ueno-Hirokoji ห้องสะอาด มีอุปกรณ์อาบน้ำฟรีที่ล็อบบี้ ฝากกระเป๋าใหญ่ได้สบาย',
-        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Sotetsu+Fresa+Inn+Ueno',
-        query: 'Sotetsu Fresa Inn Ueno-Okachimachi Tokyo'
-      },
-      {
-        name: 'APA Hotel Keisei Ueno-Ekimae',
-        badge: 'อุเอโนะ • ติด Skyliner',
-        badgeColor: 'bg-goldjp text-indigojp',
-        price: '3,000 – 4,500 บาท/คืน',
-        desc: 'เดิน 1 นาทีจากสถานี Keisei-Ueno ลงรถไฟจากสนามบินปุ๊บเดินข้ามถนนถึงโรงแรมทันที',
-        image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80',
-        fallback: 'APA+Hotel+Keisei+Ueno',
-        query: 'APA Hotel Keisei Ueno-Ekimae Tokyo'
-      },
-      {
-        name: 'Hop Inn Tokyo Asakusa',
-        badge: 'อาซากุสะ • ห้องใหม่',
-        badgeColor: 'bg-matcha text-white',
-        price: '2,400 – 3,800 บาท/คืน',
-        desc: 'เดิน 2 นาทีจากวัดเซ็นโซจิและสถานี Asakusa ห้องใหม่สะอาด ราคาน่ารัก มีพนักงานพูดไทยได้บางช่วง',
-        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=600&q=80',
-        fallback: 'Hop+Inn+Tokyo+Asakusa',
-        query: 'HOP INN Tokyo Asakusa'
-      }
-    ];
-
-    // 2. ข้อมูลแพลนเที่ยว 5 วัน 4 คืนฉบับอัปเดต (โตเกียว 3 คืน + คาวากุจิโกะ 1 คืน)
-    const itineraryData = [
-      {
-        dayNumber: 1,
-        stayLabel: 'พักอุเอโนะ คืนที่ 1',
-        badgeColor: 'bg-indigojp',
-        title: 'วันที่ 1: สนามบินนาริตะ — อาซากุสะ — โตเกียวสกายทรี — อากิฮาบาระ',
-        subtitle: 'เช็กอินฐานที่พักอุเอโนะ เที่ยววัดเซ็นโซจิ ชมวิวสกายทรียามเย็น และเดินเล่นแสงสีอากิฮาบาระ',
-        fullRouteUrl: 'https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Akihabara+Station+Tokyo&waypoints=Keisei-Ueno+Station|Senso-ji+Temple+Asakusa|Tokyo+Skytree&travelmode=transit',
-        activities: [
+        day: 1,
+        subtitle: 'เมืองเก่าคลาสสิก & แสงสีเดอะบันด์',
+        badgeColor: 'bg-[#C81D25] text-white',
+        borderColor: 'border-red-200',
+        bgSoft: 'bg-[#FEF2F2]',
+        dotColor: '#C81D25',
+        stops: [
           {
-            time: 'เช้า – บ่าย',
-            name: 'สนามบินนาริตะ → อุเอโนะ (ฝากกระเป๋า/เช็กอิน)',
-            image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Ueno+Station',
-            photoSpot: 'ป้ายสถานี Keisei-Ueno และบรรยากาศหน้าตลาดอาเมะโยโกะ',
-            transit: 'นั่งรถไฟด่วน Keisei Skyliner จากสนามบินนาริตะ ตรงลงสถานี Keisei-Ueno (~41 นาที) เดินไปเช็กอิน/ฝากกระเป๋าที่โรงแรม',
-            food: 'ราเมงข้อสอบ Ichiran Ramen สาขา Atre Ueno หรือข้าวหน้าปลาไหลรอบสถานี',
-            links: [
-              { label: 'สถานี Keisei-Ueno', query: 'Keisei-Ueno Station Tokyo' },
-              { label: 'Ichiran Ramen Atre Ueno', query: 'Ichiran Atre Ueno Yamashitaguchi' }
+            time: '09:00 – 13:00 น.',
+            name: 'เดินทางเข้าเมือง ฝากกระเป๋า & มื้อเที่ยง Jia Jia Tang Bao',
+            en: 'Arrival & Jia Jia Tang Bao (佳家汤包)',
+            transport: 'จากสนามบินผู่ตง (PVG) เรียกรถ DiDi 6 ที่นั่ง หรือขึ้น Maglev + Metro สาย 2 เข้าโรงแรมย่านถนนหนานจิงตะวันออก',
+            highlight: 'ฝากกระเป๋าที่โรงแรมแล้วแวะชิมเสี่ยวหลงเปาไส้มันปูระดับตำนานที่ร้าน Jia Jia Tang Bao สาขาถนน Huanghe ใกล้จัตุรัสประชาชน แป้งบางน้ำซุปหอมเข้มข้น',
+            maps: [
+              { label: 'Jia Jia Tang Bao', url: 'https://www.google.com/maps/search/?api=1&query=Jia+Jia+Tang+Bao+Huanghe+Road+Shanghai' }
             ]
           },
           {
-            time: '14:00 – 16:30',
-            name: 'วัดเซ็นโซจิ (Senso-ji) & ถนนนากามิเสะ & ตึก Asakusa Culture ชั้น 8',
-            image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Senso-ji+Asakusa',
-            photoSpot: 'โคมแดงคามินาริมง, เจดีย์ 5 ชั้น และจุดชมวิวมุมสูงฟรีที่ชั้น 8 ตึก Asakusa Culture Tourist Info',
-            transit: 'นั่งรถไฟใต้ดิน Ginza Line (สายสีส้ม) จาก Ueno ลง Asakusa (3 สถานี, 5 นาที) ออกทางออก 1',
-            food: 'ซาลาเปาเนื้อวากิวทอด Asakusa Menchi, ไอศกรีมชาเขียว 7 ระดับ Suzukien',
-            links: [
-              { label: 'วัดเซ็นโซจิ', query: 'Senso-ji Temple Asakusa' },
-              { label: 'ตึก Asakusa Culture', query: 'Asakusa Culture Tourist Information Center' },
-              { label: 'Asakusa Menchi', query: 'Asakusa Menchi Tokyo' },
-              { label: 'Suzukien ชาเขียว', query: 'Suzukien Asakusa Honten' }
+            time: '13:30 – 17:00 น.',
+            name: 'สวนอวี้หยวน และตลาดร้อยปีอวี้หยวน (สะพานเก้าเลี้ยว)',
+            en: 'Yuyuan Garden & Old Street',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yu_Garden,_Shanghai_(38043432695).jpg?width=900',
+            caption: 'ศาลาจีนโบราณและสระน้ำภายในสวนอวี้หยวน เซี่ยงไฮ้',
+            transport: 'Metro สาย 10 หรือ 14 ลงสถานี Yuyuan Garden ทางออก 1 หรือ 7 เดินต่อ 5 นาที',
+            highlight: 'ชมสวนจีนโบราณสมัยราชวงศ์หมิง ถ่ายรูปมุมมหาชนบนสะพานเก้าเลี้ยว (Nine-Turn Bridge) ที่มีศาลาโบราณตัดกับฉากหลังตึกระฟ้า และเดินชิมขนมพื้นเมือง',
+            maps: [
+              { label: 'สวนอวี้หยวน (Yuyuan Garden)', url: 'https://www.google.com/maps/search/?api=1&query=Yuyuan+Garden+Shanghai' }
             ]
           },
           {
-            time: '16:30 – 18:30',
-            name: 'สะพาน Sumida River Walk & โตเกียวสกายทรี (Tokyo Skytree)',
-            image: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Tokyo+Skytree',
-            photoSpot: 'สะพาน Sumida River Walk ถ่ายรูปคู่แม่น้ำกับหอคอยสกายทรีช่วงพระอาทิตย์ตก',
-            transit: 'เดินข้ามสะพาน Sumida River Walk จากฝั่งอาซากุสะถึงห้าง Tokyo Solamachi (~15 นาที)',
-            food: 'มื้อเย็น: สุกี้ยากี้ Asakusa Imahan หรือข้าวหน้าเนื้อย่างในห้าง Solamachi',
-            links: [
-              { label: 'สะพาน Sumida River Walk', query: 'Sumida River Walk Tokyo' },
-              { label: 'โตเกียวสกายทรี', query: 'Tokyo Skytree' },
-              { label: 'Asakusa Imahan', query: 'Asakusa Imahan Kokusai Dori Honten' }
+            time: '17:30 – 19:30 น.',
+            name: 'ถนนคนเดินหนานจิง (Pop Mart, M&M\'s World, MINISO Land)',
+            en: 'Nanjing Road Pedestrian Street',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/East_Nanjing_Road_at_night.jpg?width=900',
+            caption: 'แสงสีนีออนและความคึกคักของถนนคนเดินหนานจิงตะวันออก',
+            transport: 'Metro สาย 10 จาก Yuyuan Garden เพียง 1 สถานี ลงสถานี East Nanjing Road ทางออก 2',
+            highlight: 'ถนนช้อปปิ้งสายหลักของเซี่ยงไฮ้ ห้ามพลาด Pop Mart Flagship Store สุดอลังการ, M&M\'s World และ MINISO Land สาขาใหญ่ยักษ์',
+            maps: [
+              { label: 'ถนนคนเดินหนานจิง', url: 'https://www.google.com/maps/search/?api=1&query=Nanjing+Road+Pedestrian+Street+Shanghai' }
             ]
           },
           {
-            time: '19:30 – 21:30',
-            name: 'อากิฮาบาระ (Akihabara) ยามค่ำคืน',
-            image: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Akihabara+Night',
-            photoSpot: 'ป้ายไฟตึกอนิเมะยามค่ำคืน กดกาชาปอง และช้อปเครื่องใช้ไฟฟ้า',
-            transit: 'นั่งรถไฟกลับมา Ueno แล้วต่อ JR Yamanote Line 2 สถานีลง Akihabara',
-            food: 'ของหวานและเครื่องดื่มปิดท้ายในคาเฟ่หรือร้านสะดวกซื้อรอบสถานี',
-            links: [
-              { label: 'ย่านอากิฮาบาระ', query: 'Akihabara Electric Town Tokyo' }
+            time: '19:30 – 22:00 น.',
+            name: 'เดอะบันด์ (The Bund) & มื้อค่ำสุดฟิน',
+            en: 'The Bund / Waitan',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Bund,_Shanghai_at_night.jpg?width=900',
+            caption: 'วิวตึกระฟ้าฝั่งผู่ตงและหอไข่มุกตะวันออกมองจากเดอะบันด์ยามค่ำคืน',
+            transport: 'เดินตรงสุดถนนคนเดินหนานจิงประมาณ 5–10 นาที ถึงริมแม่น้ำหวงผู่ทันที',
+            highlight: 'ชมการเปิดไฟตึกยุโรปคลาสสิก (18:00–22:00 น.) คู่กับหอไข่มุกตะวันออก • มื้อค่ำแนะนำซาลาเปาทอดก้นกรอบ Yang\'s Fried Dumpling หรือปิ้งย่างเนื้อแกะ Henjiuyichian',
+            maps: [
+              { label: 'เดอะบันด์ (The Bund)', url: 'https://www.google.com/maps/search/?api=1&query=The+Bund+Shanghai' },
+              { label: 'Yang\'s Fried Dumpling', url: 'https://www.google.com/maps/search/?api=1&query=Yang\'s+Fried+Dumpling+East+Nanjing+Road+Shanghai' },
+              { label: 'Henjiuyichian ปิ้งย่าง', url: 'https://www.google.com/maps/search/?api=1&query=Henjiuyichian+People\'s+Square+Shanghai' }
             ]
           }
         ]
       },
       {
-        dayNumber: 2,
-        stayLabel: 'พักอุเอโนะ คืนที่ 2',
-        badgeColor: 'bg-matcha',
-        title: 'วันที่ 2: ศาลเจ้าเมจิ — ฮาราจูกุ — โอโมเตะซันโด — ชิบูย่า — Shibuya Sky',
-        subtitle: 'เดินรับอากาศสดชื่นในศาลเจ้าเมจิ ช้อปแฟชั่นฮาราจูกุ–โอโมเตะซันโด และชมวิวพระอาทิตย์ตก 360 องศาบน Shibuya Sky',
-        fullRouteUrl: 'https://www.google.com/maps/dir/?api=1&origin=Ueno+Station+Tokyo&destination=Ueno+Station+Tokyo&waypoints=Meiji+Jingu+Shrine|Takeshita+Street+Harajuku|Tokyu+Plaza+Omotesando+Harajuku|Shibuya+Crossing|Shibuya+Sky&travelmode=transit',
-        activities: [
+        day: 2,
+        subtitle: 'สัมปทานฝรั่งเศส สายคาเฟ่ & ตึกระฟ้าลู่เจียจุ่ย',
+        badgeColor: 'bg-[#C81D25] text-white',
+        borderColor: 'border-red-200',
+        bgSoft: 'bg-[#FEF2F2]',
+        dotColor: '#C81D25',
+        stops: [
           {
-            time: '09:00 – 10:30',
-            name: 'ศาลเจ้าเมจิ (Meiji Jingu)',
-            image: 'https://images.unsplash.com/photo-1583766395091-2eb9994ed094?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Meiji+Jingu',
-            photoSpot: 'ซุ้มประตูโทริอิไม้ขนาดใหญ่กลางป่าใจกลางเมือง และกำแพงถังสาเก',
-            transit: 'นั่ง JR Yamanote Line จาก Ueno ลง Harajuku (~28 นาที) ออกทางออก Omotesando เดิน 3 นาที',
-            food: 'กาแฟยามเช้าที่ Sarutahiko Coffee หน้าสถานีฮาราจูกุ',
-            links: [
-              { label: 'ศาลเจ้าเมจิ', query: 'Meiji Jingu Shrine Tokyo' },
-              { label: 'Sarutahiko Coffee', query: 'Sarutahiko Coffee The Bridge Harajuku Station' }
+            time: '09:30 – 12:30 น.',
+            name: 'ตึกอู่คัง ถนนอู่คัง & ถนนอันฝู (ย่านคาเฟ่สุดฮิป)',
+            en: 'Wukang Mansion & Anfu Road',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wukang_Mansion,_Shanghai,_May_2016_01.JPG?width=900',
+            caption: 'อาคารประวัติศาสตร์ตึกอู่คังทรงหัวเรือสไตล์เรอเนสซองส์ฝรั่งเศส',
+            transport: 'Metro สาย 10 หรือ 11 ลงสถานี Jiao Tong University ทางออก 7 เดินต่อ 5 นาที',
+            highlight: 'ถ่ายรูปมุมสี่แยกหน้าตึกอู่คัง แล้วเดินชิลใต้ร่มต้นอู๋ถงไปถนนอันฝู แวะคาเฟ่หมีเกาะแก้ว 13DE MARZO, Wiggle Wiggle และเบเกอรีดัง Butterful & Creamorous',
+            maps: [
+              { label: 'ตึกอู่คัง (Wukang Mansion)', url: 'https://www.google.com/maps/search/?api=1&query=Wukang+Mansion+Shanghai' },
+              { label: 'ถนนอันฝู (Anfu Road)', url: 'https://www.google.com/maps/search/?api=1&query=Anfu+Road+Shanghai' }
             ]
           },
           {
-            time: '10:30 – 14:00',
-            name: 'ฮาราจูกุ ถนนทาเคชิตะ — Tokyu Plaza Omotesando — Cat Street',
-            image: 'https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Harajuku+Omotesando',
-            photoSpot: 'ซุ้มถนนทาเคชิตะ, บันไดกระจกห้าง Tokyu Plaza Omotesando และซอยแฟชั่น Cat Street',
-            transit: 'เดินเชื่อมต่อจากหน้าศาลเจ้าเมจิเข้าถนนทาเคชิตะ ทะลุไปโอโมเตะซันโดและ Cat Street ได้เลย',
-            food: 'ข้าวหน้าเนื้อย่าง Red Rock, เกี๊ยวซ่า Harajuku Gyozaro หรือแฮมเบิร์ก Hikiniku to Come',
-            links: [
-              { label: 'ถนนทาเคชิตะ', query: 'Takeshita Street Harajuku' },
-              { label: 'Tokyu Plaza Omotesando', query: 'Tokyu Plaza Omotesando Harajuku' },
-              { label: 'Red Rock Harajuku', query: 'Red Rock Harajuku' },
-              { label: 'Harajuku Gyozaro', query: 'Harajuku Gyozaro' }
+            time: '12:30 – 16:30 น.',
+            name: 'ย่านซินเทียนตี้ & ตรอกศิลปะเถียนจื่อฝาง',
+            en: 'Xintiandi & Tianzifang',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Xintiandi,_Shanghai,_China_(9737788720).jpg?width=900',
+            caption: 'อาคารหินเก่าสไตล์สือคู่เหมินในย่านซินเทียนตี้',
+            transport: 'Metro สาย 10 ลงสถานี Site of the First CPC National Congress · Xintiandi ทางออก 6 จากนั้นเดินหรือนั่ง Metro สาย 9 ไปลง Dapuqiao ทางออก 1 (เถียนจื่อฝาง)',
+            highlight: 'เดินชมอาคารหินเก่าสือคู่เหมินสุดหรูที่ซินเทียนตี้ แล้วไปเดินซอกแซกตรอกงานคราฟต์ คาเฟ่ และร้านของที่ระลึกน่ารักๆ ที่เถียนจื่อฝาง',
+            maps: [
+              { label: 'ย่านซินเทียนตี้ (Xintiandi)', url: 'https://www.google.com/maps/search/?api=1&query=Xintiandi+Shanghai' },
+              { label: 'เถียนจื่อฝาง (Tianzifang)', url: 'https://www.google.com/maps/search/?api=1&query=Tianzifang+Shanghai' }
             ]
           },
           {
-            time: '14:30 – 16:30',
-            name: 'ย่านชิบูย่า — รูปปั้นฮาจิโกะ — ห้าแยกชิบูย่า',
-            image: 'https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Shibuya+Crossing',
-            photoSpot: 'รูปปั้นสุนัขฮาจิโกะ และห้าแยกชิบูย่ามุมสูงจากห้าง Magnet หรือ Starbucks ตึก Tsutaya',
-            transit: 'เดินตามถนน Cat Street ยาวลงมาถึงชิบูย่า (~15 นาที)',
-            food: 'แพนเค้กนุ่ม A Happy Pancake หรือคาเฟ่มัทฉะย่านชิบูย่า',
-            links: [
-              { label: 'ห้าแยกชิบูย่า', query: 'Shibuya Scramble Crossing' },
-              { label: 'A Happy Pancake', query: 'A Happy Pancake Shibuya' }
-            ]
-          },
-          {
-            time: '17:00 – 20:30',
-            name: 'จุดชมวิว Shibuya Sky รอบพระอาทิตย์ตก → กลับอุเอโนะ',
-            image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Shibuya+Sky',
-            photoSpot: 'มุมกระจกหัวมุมชั้นดาดฟ้า วิวโตเกียว 360 องศา เห็นโตเกียวทาวเวอร์และฟูจิในวันฟ้าเปิด',
-            transit: 'ขึ้นลิฟต์ตึก Shibuya Scramble Square • ขากลับนั่ง Ginza Line ต้นสายจาก Shibuya ยาวถึง Ueno (~30 นาที)',
-            food: 'มื้อเย็น: ซูชิสายพาน Uobei Shibuya หรือปิ้งย่างวากิว Yakiniku Like',
-            links: [
-              { label: 'Shibuya Sky', query: 'SHIBUYA SKY Tokyo' },
-              { label: 'Uobei Shibuya', query: 'Uobei Shibuya Dogenzaka' },
-              { label: 'Yakiniku Like', query: 'Yakiniku Like Shibuya Udagawacho' }
+            time: '17:00 – 21:30 น.',
+            name: 'เรือข้ามฟาก 2 หยวน & ตึกระฟ้าลู่เจียจุ่ย',
+            en: '2-Yuan Ferry & Lujiazui Skyline',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lujiazui_Skyline_from_Bund.jpg?width=900',
+            caption: 'กลุ่มตึกระฟ้า 3 พี่น้องแห่งย่านลู่เจียจุ่ย ฝั่งผู่ตง',
+            transport: 'ไปท่าเรือ Jinling East Road Ferry สแกน Alipay 2 หยวน นั่งเรือข้ามแม่น้ำ 10 นาทีถึงฝั่งผู่ตง แล้วเดินหรือต่อ Metro 1 สถานีไป Lujiazui',
+            highlight: 'เดินบนสะพานลอยวงแหวน Lujiazui ถ่ายรูปคู่ตึก 3 พี่น้อง (Shanghai Tower, SWFC, Jin Mao) • มื้อค่ำแนะนำบะหมี่มันปู Xie San Bao หรือหม้อไฟ Haidilao',
+            maps: [
+              { label: 'ท่าเรือ Jinling East Rd', url: 'https://www.google.com/maps/search/?api=1&query=Jinling+East+Road+Ferry+Shanghai' },
+              { label: 'ย่านลู่เจียจุ่ย (Lujiazui)', url: 'https://www.google.com/maps/search/?api=1&query=Lujiazui+Shanghai' }
             ]
           }
         ]
       },
       {
-        dayNumber: 3,
-        stayLabel: 'ค้างคืนคาวากุจิโกะ คืนที่ 3',
-        badgeColor: 'bg-vermilion',
-        title: 'วันที่ 3: ฝากกระเป๋าอุเอโนะ — คาวากุจิโกะ — เจดีย์แดงชูเรโตะ — กระเช้าคาจิคาจิ — แช่ออนเซ็นชมวิวฟูจิ',
-        subtitle: 'ฝากกระเป๋าใหญ่ที่อุเอโนะ พกเป้ 1 คืนมุ่งหน้าสู่คาวากุจิโกะ เก็บจุดชมวิวไฮไลต์แล้วเช็กอินแช่ออนเซ็นผ่อนคลาย',
-        fullRouteUrl: 'https://www.google.com/maps/dir/?api=1&origin=Busta+Shinjuku+Tokyo&destination=Fuji+Lake+Hotel+Kawaguchiko&waypoints=Chureito+Pagoda+Fujiyoshida|Honcho+Street+Fujiyoshida|Kawaguchiko+Station|Mt.+Fuji+Panoramic+Ropeway&travelmode=transit',
-        activities: [
+        day: 3,
+        subtitle: 'มหัศจรรย์ Shanghai Disneyland เต็มวัน (+ ทางเลือก B)',
+        badgeColor: 'bg-[#D97706] text-white',
+        borderColor: 'border-amber-200',
+        bgSoft: 'bg-amber-50/70',
+        dotColor: '#D97706',
+        stops: [
           {
-            time: '07:30 – 10:00',
-            name: 'ฝากกระเป๋าใหญ่ที่อุเอโนะ → เดินทางสู่สถานีคาวากุจิโกะ',
-            image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Busta+Shinjuku+Kawaguchiko',
-            photoSpot: 'วิวภูเขาไฟฟูจิเริ่มโผล่ให้เห็นระหว่างทางบนรถบัสด่วน',
-            transit: '1. ฝากกระเป๋าใบใหญ่ที่โรงแรมอุเอโนะ นั่ง JR Yamanote ไป Shinjuku (~25 นาที) • 2. ขึ้นรถบัสด่วนที่ Busta Shinjuku (ชั้น 4) หรือรถไฟ Fuji Excursion ลงสถานี Kawaguchiko (~1 ชม. 45 นาที)',
-            food: 'ซื้อข้าวปั้น แซนด์วิช และกาแฟจากสถานีชินจูกุทานบนรถ',
-            links: [
-              { label: 'Busta Shinjuku', query: 'Busta Shinjuku Tokyo' },
-              { label: 'สถานี Kawaguchiko', query: 'Kawaguchiko Station Yamanashi' }
+            time: '08:30 – 21:30 น.',
+            name: 'แผนหลัก: เซี่ยงไฮ้ดิสนีย์แลนด์ เต็มวัน',
+            en: 'Shanghai Disneyland Resort',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchanted_Storybook_Castle_2018.jpg?width=900',
+            caption: 'ปราสาท Enchanted Storybook Castle สัญลักษณ์แห่งเซี่ยงไฮ้ดิสนีย์แลนด์',
+            transport: 'Metro สาย 11 ลงสถานีปลายทาง Disney Resort ทางออก 1 เดินต่อ 5–10 นาที (หรือเรียก DiDi 6 ที่นั่งจากโรงแรม 40 นาที)',
+            highlight: 'ห้ามพลาดโซน Zootopia (แห่งเดียวในโลก!), TRON Lightcycle Power Run, Pirates of the Caribbean, Soaring Over the Horizon, ขบวนพาเหรด และพลุ Illuminate! หน้าปราสาท • ทิปส์: โหลดแอป Shanghai Disney Resort ผูกตั๋วไว้ล่วงหน้าและไปถึงก่อนประตูเปิด 30 นาที',
+            maps: [
+              { label: 'Shanghai Disneyland', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Disneyland' }
+            ]
+          }
+        ],
+        altPlan: {
+          title: 'ทางเลือก B (สำหรับกลุ่มที่ไม่เข้าสวนสนุก)',
+          desc: 'สายพิพิธภัณฑ์ ศิลปะ และชมวิวตึกระฟ้าแบบชิลๆ ตลอดวัน',
+          items: [
+            { name: 'พิพิธภัณฑ์เซี่ยงไฮ้ฝั่งตะวันออก (Shanghai Museum East)', note: 'Metro สาย 2 ลงสถานี Shanghai Science & Technology Museum ชมโบราณวัตถุจีนระดับโลก (จองคิวฟรีล่วงหน้า)', map: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Museum+East' },
+            { name: 'ย่านศิลปะ West Bund Art Center', note: 'Metro สาย 11 ลงสถานี Yunjin Road เดินชมแกลเลอรีริมแม่น้ำและคาเฟ่สุดเท่', map: 'https://www.google.com/maps/search/?api=1&query=West+Bund+Art+Center+Shanghai' },
+            { name: 'จุดชมวิวตึก Shanghai Tower (ชั้น 118)', note: 'Metro สาย 2 ลง Lujiazui ชมวิวหอไข่มุกและเมืองเซี่ยงไฮ้แบบ 360 องศาจากตึกที่สูงที่สุดในจีน', map: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Tower' }
+          ]
+        }
+      },
+      {
+        day: 4,
+        subtitle: 'เวนิสแห่งเซี่ยงไฮ้ & มุมถ่ายรูปล้ำยุค',
+        badgeColor: 'bg-[#0F172A] text-white',
+        borderColor: 'border-slate-300',
+        bgSoft: 'bg-slate-100/80',
+        dotColor: '#0F172A',
+        stops: [
+          {
+            time: '09:00 – 13:30 น.',
+            name: 'เมืองโบราณจูเจียเจี่ยว (เวนิสแห่งเซี่ยงไฮ้)',
+            en: 'Zhujiajiao Water Town',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Zhujiajiao_Water_Town,_Shanghai.jpg?width=900',
+            caption: 'คลองโบราณ สะพานหิน และเรือไม้พายในเมืองโบราณจูเจียเจี่ยว',
+            transport: 'Metro สาย 2 ต่อสาย 17 ลงสถานี Zhujiajiao ทางออก 1 เดินต่อ 15 นาที (หรือเรียกรถ DiDi 6 ที่นั่ง ~50 นาที)',
+            highlight: 'ล่องเรือไม้พายชมบ้านเรือนโบราณ ถ่ายรูปบนสะพานหินฝางเซิง (Fangsheng Bridge) และชิมของเด็ดประจำเมืองอย่างขาหมูพะโล้และบ๊ะจ่างห่อใบไผ่',
+            maps: [
+              { label: 'เมืองโบราณจูเจียเจี่ยว', url: 'https://www.google.com/maps/search/?api=1&query=Zhujiajiao+Water+Town+Shanghai' }
             ]
           },
           {
-            time: '10:30 – 12:30',
-            name: 'เจดีย์แดงชูเรโตะ (Chureito Pagoda) & ถนนฮอนโจ (Honcho Street)',
-            image: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Chureito+Pagoda',
-            photoSpot: 'เจดีย์ 5 ชั้นฉากหลังภูเขาไฟฟูจิ และมุมถนนเมืองเก่าฮอนโจที่เห็นฟูจิเต็มตา',
-            transit: 'จากสถานี Kawaguchiko นั่งรถไฟสาย Fujikyuko Line 2 สถานี ลง Shimoyoshida (~13 นาที) เดินขึ้นบันได 398 ขั้น',
-            food: 'มื้อกลางวัน: บะหมี่หม้อเหล็กซุปมิโซะท้องถิ่น Hoto Fudou หน้าสถานีคาวากุจิโกะ',
-            links: [
-              { label: 'เจดีย์แดงชูเรโตะ', query: 'Chureito Pagoda Fujiyoshida' },
-              { label: 'ถนนฮอนโจ (Honcho)', query: 'Honcho Street Mount Fuji View' },
-              { label: 'ร้าน Hoto Fudou', query: 'Hoto Fudou Kawaguchiko Station' }
+            time: '14:30 – 17:00 น.',
+            name: 'อาคารภูเขาต้นไม้พันต้น Tian An 1000 Trees & ย่านศิลปะ M50',
+            en: 'Tian An 1000 Trees & M50 Creative Park',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tian_An_1000_Trees_202203.jpg?width=900',
+            caption: 'สถาปัตยกรรมภูเขาต้นไม้พันต้น Tian An 1000 Trees ริมคลองซูโจว',
+            transport: 'Metro สาย 13 ลงสถานี Jiangning Road ทางออก 1 เดินต่อ 7 นาที (เดินเชื่อมไป M50 ได้ใน 10 นาที)',
+            highlight: 'ถ่ายรูปมุมสะพานข้ามคลองซูโจวเพื่อเก็บภาพอาคารภูเขาต้นไม้พันต้นเต็มเฟรม แล้วเดินชมสตรีทอาร์ตและแกลเลอรีที่ M50 Creative Park',
+            maps: [
+              { label: 'Tian An 1000 Trees', url: 'https://www.google.com/maps/search/?api=1&query=Tian+An+1000+Trees+Shanghai' },
+              { label: 'M50 Creative Park', url: 'https://www.google.com/maps/search/?api=1&query=M50+Creative+Park+Shanghai' }
             ]
           },
           {
-            time: '13:30 – 16:00',
-            name: 'กระเช้าคาจิคาจิ (Mt. Fuji Panoramic Ropeway) & ล่องเรือทะเลสาบคาวากุจิโกะ',
-            image: 'https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Kachi+Kachi+Ropeway',
-            photoSpot: 'ยอดเขาเท็นโจชมวิวฟูจิคู่ทะเลสาบแบบพาโนรามา ชิงช้าลอยฟ้า และซุ้มระฆังคู่รัก',
-            transit: 'นั่งรถบัสท่องเที่ยว Red Line จากสถานี Kawaguchiko ลงป้ายเบอร์ 9 (Yuransen Ropeway)',
-            food: 'ชิมดังโงะย่างถ่านหอมๆ และซอฟต์ครีมบนยอดเขา',
-            links: [
-              { label: 'กระเช้าคาจิคาจิ', query: 'Mt. Fuji Panoramic Ropeway Kawaguchiko' },
-              { label: 'ท่าเรือทะเลสาบคาวากุจิโกะ', query: 'Kawaguchiko Sightseeing Boat Appare' }
-            ]
-          },
-          {
-            time: '16:00 เป็นต้นไป',
-            name: 'เช็กอินที่พักวิวฟูจิฝั่งเหนือ — แช่ออนเซ็น — มื้อเย็นไคเซกิ/ชาบู',
-            image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Kawaguchiko+Onsen+Ryokan',
-            photoSpot: 'บรรยากาศแสงเย็นริมทะเลสาบฝั่งเหนือและชุดยูกาตะในเรียวกัง',
-            transit: 'นั่งรถบัส Red Line หรือใช้บริการรถ Shuttle Bus รับ-ส่งฟรีของโรงแรมเข้าที่พัก',
-            food: 'มื้อเย็นชุดไคเซกิ / ชาบู ที่โรงแรม (แนะนำจองแบบรวมมื้อเย็น เพราะร้านรอบทะเลสาบปิดเร็วหลัง 19:00 น.)',
-            links: [
-              { label: 'ฝั่งเหนือทะเลสาบคาวากุจิโกะ', query: 'Kawaguchiko North Shore Walking Trail' }
+            time: '17:30 – 21:00 น.',
+            name: 'นอร์ทบันด์ (North Bund) & Rockbund + มื้อค่ำหมูผัดพริก',
+            en: 'North Bund Green Land & Rockbund',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/North_Bund_Green_Land_202305.jpg?width=900',
+            caption: 'สวนนอร์ทบันด์ จุดชมวิวโดมเงินและเส้นขอบฟ้าเซี่ยงไฮ้ที่คนน้อยกว่าฝั่งไว่ทาน',
+            transport: 'Metro สาย 12 ลงสถานี International Cruise Terminal ทางออก 3',
+            highlight: 'ถ่ายรูปมุมโดมเงิน (Silver Egg) สะท้อนวิวหอไข่มุกและตึกระฟ้า คนน้อยกว่าเดอะบันด์และได้ภาพสวยมาก • มื้อค่ำแนะนำหมูผัดพริกเจ้าดัง Fei Da Chu (费大厨) หรือหม้อไฟหม่าล่าฉงชิ่ง',
+            maps: [
+              { label: 'North Bund Green Land', url: 'https://www.google.com/maps/search/?api=1&query=North+Bund+Green+Land+Shanghai' },
+              { label: 'Rockbund Shanghai', url: 'https://www.google.com/maps/search/?api=1&query=Rockbund+Shanghai' }
             ]
           }
         ]
       },
       {
-        dayNumber: 4,
-        stayLabel: 'กลับพักอุเอโนะ คืนที่ 4',
-        badgeColor: 'bg-[#2B4C7E]',
-        title: 'วันที่ 4: ฟูจิยามเช้าสะท้อนน้ำ — สวนโออิชิ — หมู่บ้านน้ำใสโอชิโนะ ฮักไก — ชินจูกุ / โตเกียวทาวเวอร์',
-        subtitle: 'ตื่นเช้าเก็บภาพฟูจิกลับหัว (Sakasa Fuji) เดินสวนดอกไม้โออิชิ แวะหมู่บ้านน้ำใส ก่อนกลับเข้าโตเกียวชมแสงสียามค่ำคืน',
-        fullRouteUrl: 'https://www.google.com/maps/dir/?api=1&origin=Oishi+Park+Kawaguchiko&destination=Shinjuku+Station+Tokyo&waypoints=Lawson+Kawaguchiko+Station|Oshino+Hakkai+Yamanashi|Kawaguchiko+Station&travelmode=transit',
-        activities: [
+        day: 5,
+        subtitle: 'วัดทองคำ คาเฟ่ยักษ์ ช้อปปิ้งของฝาก & บินกลับไทย',
+        badgeColor: 'bg-emerald-700 text-white',
+        borderColor: 'border-emerald-200',
+        bgSoft: 'bg-emerald-50/70',
+        dotColor: '#047857',
+        stops: [
           {
-            time: '06:30 – 09:00',
-            name: 'ฟูจิยามเช้าสะท้อนน้ำ (Sakasa Fuji) & ออนเซ็นรอบเช้า',
-            image: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Sakasa+Fuji+Morning',
-            photoSpot: 'วิวภูเขาไฟฟูจิกลับหัวสะท้อนผิวน้ำเรียบนิ่งริมทะเลสาบฝั่งเหนือ (ช่วง 06:00–08:30 น. โอกาสเห็นชัดที่สุด)',
-            transit: 'เดินเล่นรับลมเย็นหน้าโรงแรมฝั่งเหนือของทะเลสาบ',
-            food: 'อิ่มอร่อยกับอาหารเช้าที่โรงแรม',
-            links: [
-              { label: 'จุดชมวิวฝั่งเหนือ', query: 'Ubuyagasaki Kawaguchiko' }
+            time: '09:00 – 11:30 น.',
+            name: 'วัดจิ้งอัน & Starbucks Reserve Roastery Shanghai',
+            en: 'Jing\'an Temple & Starbucks Roastery',
+            img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jing\'an_Temple,_Shanghai,_China_(2015)_-_12.JPG?width=900',
+            caption: 'วัดจิ้งอันหลังคาสีทองอร่ามท่ามกลางตึกระฟ้าใจกลางย่านธุรกิจ',
+            transport: 'Metro สาย 2 หรือ 7 ลงสถานี Jing\'an Temple ทางออก 1 แล้วนั่ง Metro สาย 2 ต่อ 1 สถานีลง West Nanjing Road ทางออก 4',
+            highlight: 'ถ่ายรูปวัดพุทธหลังคาทองคำสุดอลังการ แล้วแวะ Starbucks Reserve Roastery โรงคั่วกาแฟขนาดยักษ์ ชิมกาแฟพิเศษและเบเกอรี Princi',
+            maps: [
+              { label: 'วัดจิ้งอัน (Jing\'an Temple)', url: 'https://www.google.com/maps/search/?api=1&query=Jing\'an+Temple+Shanghai' },
+              { label: 'Starbucks Reserve Roastery', url: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Reserve+Roastery+Shanghai' }
             ]
           },
           {
-            time: '09:30 – 11:00',
-            name: 'สวนโออิชิ (Oishi Park) & Lawson วิวฟูจิ',
-            image: 'https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Oishi+Park+Kawaguchiko',
-            photoSpot: 'สวนดอกไม้ริมทะเลสาบคาวากุจิโกะฉากหลังฟูจิช่วงเช้าที่ไม่ย้อนแสง และ Lawson หน้าสถานี',
-            transit: 'เช็กเอาต์แล้วนั่งรถบัส Red Line ไปลงป้ายสุดท้าย Kawaguchiko Natural Living Center (Oishi Park)',
-            food: 'คาเฟ่ Fuji Oishi Hana Terrace หรือไอศกรีมบลูเบอร์รีขึ้นชื่อ',
-            links: [
-              { label: 'สวนโออิชิ (Oishi Park)', query: 'Oishi Park Kawaguchiko' },
-              { label: 'Fuji Oishi Hana Terrace', query: 'Fuji Oishi Hana Terrace' },
-              { label: 'Lawson หน้าสถานี', query: 'Lawson Kawaguchiko Station' }
+            time: '12:00 – 15:30 น.',
+            name: 'มื้อเที่ยงมิชลิน & ช้อปปิ้งของฝากส่งท้าย',
+            en: 'Lai Lai Xiao Long / Canton 8 & Souvenirs',
+            transport: 'Metro สาย 2 ลงสถานี People\'s Square เดินแวะซื้อขนมผีเสื้อที่ International Hotel Bakery',
+            highlight: 'มื้อเที่ยงแนะนำ Lai Lai Xiao Long (เสี่ยวหลงเปามิชลิน Bib Gourmand) หรือ Canton 8 (ติ่มซำมิชลินราคาประหยัด) แล้วซื้อขนมผีเสื้อ (Butterfly Pastry), ชาจีน และกล่องสุ่ม Pop Mart กลับไทย',
+            maps: [
+              { label: 'Lai Lai Xiao Long', url: 'https://www.google.com/maps/search/?api=1&query=Lai+Lai+Xiao+Long+Shanghai' },
+              { label: 'International Hotel Bakery', url: 'https://www.google.com/maps/search/?api=1&query=Park+Hotel+Shanghai+Bakery' }
             ]
           },
           {
-            time: '11:30 – 13:30',
-            name: 'หมู่บ้านน้ำใส โอชิโนะ ฮักไก (Oshino Hakkai)',
-            image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Oshino+Hakkai',
-            photoSpot: 'บ่อน้ำผุดใสกิ๊งจากหิมะละลาย สะพานไม้ และบ้านหลังคามุงจากฉากหลังภูเขาไฟฟูจิ',
-            transit: 'ฝากเป้ที่ล็อกเกอร์สถานี Kawaguchiko แล้วนั่งรถบัสสาย Fujikko-go / Gotemba ลงป้าย Oshino Hakkai (~25 นาที)',
-            food: 'มื้อกลางวัน: โซบะสด เต้าหู้เย็น และโมจิย่างถ่านในหมู่บ้าน',
-            links: [
-              { label: 'หมู่บ้านน้ำใส โอชิโนะ ฮักไก', query: 'Oshino Hakkai Yamanashi' }
-            ]
-          },
-          {
-            time: '14:30 – 17:00',
-            name: 'เดินทางกลับโตเกียว → เช็กอินกลับโรงแรมเดิมที่อุเอโนะ',
-            image: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Back+to+Tokyo',
-            photoSpot: 'วิวเมืองโตเกียวยามเย็นเมื่อรถบัสวิ่งกลับเข้าสู่ชินจูกุ',
-            transit: 'นั่งรถบัสด่วนจากสถานี Kawaguchiko กลับ Busta Shinjuku (~2 ชม.) แล้วต่อ JR Yamanote กลับอุเอโนะ (หรือเที่ยวชินจูกุต่อได้เลย)',
-            food: 'แวะพักดื่มกาแฟหรือขนมรอบสถานีชินจูกุ',
-            links: [
-              { label: 'สถานี Shinjuku', query: 'Shinjuku Station Tokyo' }
-            ]
-          },
-          {
-            time: '18:00 – 21:00',
-            name: 'ชินจูกุ ป้ายแมว 3D — คาบุกิโจ หรือถ่ายรูปไฟกลางคืน โตเกียวทาวเวอร์',
-            image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Shinjuku+Tokyo+Tower',
-            photoSpot: 'ป้ายแมว 3D หน้าทางออก East, หัวก็อดซิลล่าตึก Gracery หรือไฟสีส้มแดงของโตเกียวทาวเวอร์ยามค่ำคืน',
-            transit: 'เดินเที่ยวย่านชินจูกุได้เลย หรือนั่ง Toei Oedo Line ลง Akabanebashi เพื่อไปชมโตเกียวทาวเวอร์',
-            food: 'มื้อเย็น: ชาบูบุฟเฟต์ Nabezo Shinjuku หรือราเมงปลาแห้ง Ramen Nagi',
-            links: [
-              { label: 'ป้ายแมว 3D Shinjuku', query: 'Cross Shinjuku Vision' },
-              { label: 'โตเกียวทาวเวอร์', query: 'Tokyo Tower' },
-              { label: 'Nabezo Shinjuku', query: 'Nabezo Shinjuku Sanchome' },
-              { label: 'Ramen Nagi', query: 'Ramen Nagi Shinjuku Golden Gai' }
-            ]
-          }
-        ]
-      },
-      {
-        dayNumber: 5,
-        stayLabel: 'เดินทางกลับกรุงเทพฯ',
-        badgeColor: 'bg-goldjp',
-        title: 'วันที่ 5: ตลาดปลาสึกิจิ — สวนอุเอโนะ — ตลาดอาเมะโยโกะ & ตึกม่วง Takeya — สนามบินนาริตะ',
-        subtitle: 'ปิดทริปด้วยสตรีทฟู้ดตลาดปลาเช้า เดินเล่นสวนอุเอโนะ ช้อปของฝากปลอดภาษีราคาถูก แล้วนั่ง Skyliner กลับสนามบิน',
-        fullRouteUrl: 'https://www.google.com/maps/dir/?api=1&origin=Tsukiji+Outer+Market+Tokyo&destination=Narita+International+Airport&waypoints=Ueno+Park+Tokyo|Ameyoko+Shopping+District+Ueno|Takeya+Okachimachi+Ueno|Keisei-Ueno+Station&travelmode=transit',
-        activities: [
-          {
-            time: '08:00 – 10:30',
-            name: 'ตลาดนอกสึกิจิ (Tsukiji Outer Market)',
-            image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Tsukiji+Outer+Market',
-            photoSpot: 'บรรยากาศตลาดปลาเก่าแก่และแผงสตรีทฟู้ดญี่ปุ่นยามเช้า',
-            transit: 'เช็กเอาต์ฝากกระเป๋าไว้โรงแรม แล้วนั่งรถไฟใต้ดิน Hibiya Line จาก Ueno ลง Tsukiji (~15 นาที) ออกทางออก 1',
-            food: 'ซูชิ ข้าวหน้าปลาดิบ/อูนิ ไข่ม้วนหวาน Marutake และมัทฉะ Matcha Stand Maruni',
-            links: [
-              { label: 'ตลาดนอกสึกิจิ', query: 'Tsukiji Outer Market Tokyo' },
-              { label: 'ไข่ม้วน Marutake', query: 'Tsukiji Marutake' },
-              { label: 'Matcha Stand Maruni', query: 'Matcha Stand Maruni Tsukiji' }
-            ]
-          },
-          {
-            time: '11:00 – 13:30',
-            name: 'สวนอุเอโนะ — ตลาดอาเมะโยโกะ & ตึกม่วง Takeya',
-            image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Ueno+Park+Ameyoko',
-            photoSpot: 'ทางเดินต้นไม้ในสวนอุเอโนะ Starbucks Ueno Park และซุ้มตลาดอาเมะโยโกะ',
-            transit: 'นั่ง Hibiya Line กลับมาลง Ueno แล้วเดินเท้าเชื่อมต่อกันได้ภายใน 5 นาที',
-            food: 'มื้ออำลา: ข้าวหน้าปลาดิบราคาประหยัด Minatoya หรือทงคัตสึร้านดัง Tonkatsu Yamabe',
-            links: [
-              { label: 'สวนอุเอโนะ', query: 'Ueno Onshi Park Tokyo' },
-              { label: 'Starbucks Ueno Park', query: 'Starbucks Coffee Ueno Onshi Park' },
-              { label: 'ตลาดอาเมะโยโกะ', query: 'Ameyoko Shopping District Ueno' },
-              { label: 'ตึกม่วง Takeya', query: 'TAKEYA1 Okachimachi Ueno' },
-              { label: 'Minatoya Ueno', query: 'Minatoya Food Hall Ueno' }
-            ]
-          },
-          {
-            time: 'บ่าย / เย็น',
-            name: 'รับกระเป๋าที่โรงแรม → นั่ง Keisei Skyliner สู่สนามบินนาริตะ',
-            image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=80',
-            fallbackText: 'Narita+Airport',
-            photoSpot: 'รถไฟด่วน Keisei Skyliner และโซนของฝาก Duty Free สนามบินนาริตะ',
-            transit: 'ขึ้น Keisei Skyliner จากสถานี Keisei-Ueno ตรงสู่สนามบินนาริตะ (~41 นาที, เผื่อเวลาถึงสนามบินก่อนเครื่องออก 3 ชม.)',
-            food: 'ช้อปขนมของฝาก Duty Free (Tokyo Banana, Royce, Shiroi Koibito) ก่อนขึ้นเครื่อง',
-            links: [
-              { label: 'สถานี Keisei-Ueno', query: 'Keisei-Ueno Station Tokyo' },
-              { label: 'สนามบินนาริตะ', query: 'Narita International Airport' }
+            time: '16:00 น. เป็นต้นไป',
+            name: 'รับกระเป๋า & เดินทางไปสนามบินผู่ตง (PVG) บินกลับกรุงเทพฯ',
+            en: 'Departure from Pudong International Airport',
+            transport: 'กลับไปรับกระเป๋าที่โรงแรม แล้วเรียกรถ DiDi 6 ที่นั่ง (แนะนำมาก) หรือ Metro สาย 2 / Maglev มุ่งหน้าสู่สนามบินผู่ตง (เผื่อเวลาล่วงหน้าอย่างน้อย 3 ชม.)',
+            highlight: 'เช็กอิน เดินทางกลับกรุงเทพฯ โดยสวัสดิภาพพร้อมความทรงจำสุดประทับใจ!',
+            maps: [
+              { label: 'สนามบินผู่ตง (PVG)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Pudong+International+Airport' }
             ]
           }
         ]
       }
     ];
 
-    // 3. คลังคำพูดภาษาญี่ปุ่นเอาตัวรอด 64 ประโยค (9 หมวดหมู่ — เพิ่มหมวดเรียวกัง & ออนเซ็น)
-    const phraseCategories = [
-      { id: 'all', label: 'ทั้งหมด (64)' },
-      { id: 'airport', label: '1. สนามบิน & ตม.' },
-      { id: 'transit', label: '2. รถไฟ & บัสไปฟูจิ' },
-      { id: 'hotel', label: '3. โรงแรม ฝากกระเป๋า & เช็กอิน' },
-      { id: 'ryokan', label: '4. เรียวกัง & ออนเซ็น (ใหม่!)' },
-      { id: 'food', label: '5. ร้านอาหาร & คาเฟ่' },
-      { id: 'shopping', label: '6. ช้อปปิ้ง & Tax-Free' },
-      { id: 'konbini', label: '7. ร้านสะดวกซื้อ' },
-      { id: 'photo', label: '8. ถ่ายรูป & มารยาท' },
-      { id: 'help', label: '9. ขอความช่วยเหลือ & ฉุกเฉิน' }
+    // =========================================================
+    // 2. ข้อมูลร้านอาหารเด็ด (แบ่ง 3 หมวด) & 10 มุมถ่ายรูปมหาชน
+    // =========================================================
+    const RESTAURANTS_DATA = [
+      { cat: 'ร้านดังระดับตำนาน', name: 'Jia Jia Tang Bao', zh: '佳家汤包', dish: 'เสี่ยวหลงเปาไส้มันปู น้ำซุปชุ่มฉ่ำระดับตำนาน', price: '40–70 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Jia+Jia+Tang+Bao+Huanghe+Road+Shanghai' },
+      { cat: 'ร้านดังระดับตำนาน', name: 'Lai Lai Xiao Long', zh: '莱莱小笼', dish: 'เสี่ยวหลงเปามิชลิน Bib Gourmand ไส้ปูแน่นๆ', price: '50–80 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Lai+Lai+Xiao+Long+Shanghai' },
+      { cat: 'ร้านดังระดับตำนาน', name: 'Henjiuyichian', zh: '很久以前羊肉串', dish: 'ปิ้งย่างเนื้อแกะเสียบไม้ มีพนักงานปิ้งให้ถึงโต๊ะ ไม่มีกลิ่นสาบ', price: '110–150 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Henjiuyichian+People\'s+Square+Shanghai' },
+      { cat: 'ร้านดังระดับตำนาน', name: 'Xie San Bao', zh: '蟹叁宝', dish: 'บะหมี่และข้าวราดซอสมันปูเข้มข้น เติมเส้นฟรีไม่อั้น', price: '90–120 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Xie+San+Bao+Shanghai' },
+      { cat: 'ร้านดังระดับตำนาน', name: 'Fei Da Chu', zh: '费大厨辣椒炒肉', dish: 'หมูผัดพริกหูหนานหอมกระทะ กินกับข้าวสวยร้อนๆ ฟินมาก', price: '80–110 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Fei+Da+Chu+Shanghai' },
+      { cat: 'ร้านดังระดับตำนาน', name: 'Canton 8', zh: '喜粤8号', dish: 'ติ่มซำและอาหารกวางตุ้งระดับมิชลินราคาจับต้องได้', price: '100–160 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Canton+8+Shanghai' },
+      { cat: 'คาเฟ่และเบเกอรีฮิต', name: 'Starbucks Reserve Roastery', zh: '星巴克臻选烘焙工坊', dish: 'โรงคั่วกาแฟยักษ์ กาแฟสเปเชียลตี้และเบเกอรี Princi', price: '50–90 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Reserve+Roastery+Shanghai' },
+      { cat: 'คาเฟ่และเบเกอรีฮิต', name: '13DE MARZO Café', zh: '13DE MARZO 咖啡', dish: 'คาเฟ่หมีเกาะแก้วสุดฮิตบนถนนอันฝู ถ่ายรูปน่ารักมาก', price: '40–65 หยวน/แก้ว', map: 'https://www.google.com/maps/search/?api=1&query=Anfu+Road+Shanghai' },
+      { cat: 'คาเฟ่และเบเกอรีฮิต', name: 'Butterful & Creamorous', zh: '黄油与面包', dish: 'เบเกอรีฝรั่งเศสชื่อดัง ครัวซองต์และทาร์ตไข่หอมเนย', price: '30–60 หยวน/ชิ้น', map: 'https://www.google.com/maps/search/?api=1&query=Butterful+and+Creamorous+Shanghai' },
+      { cat: 'คาเฟ่และเบเกอรีฮิต', name: 'CHAGEE / HEYTEA', zh: '霸王茶姬 / 喜茶', dish: 'ชานมกลิ่นหอมดอกไม้และชาผลไม้ชีส สั่งหวาน 30% กำลังดี', price: '18–28 หยวน/แก้ว', map: 'https://www.google.com/maps/search/?api=1&query=CHAGEE+Shanghai' },
+      { cat: 'สตรีทฟู้ดและของฝาก', name: 'Yang\'s Fried Dumpling', zh: '小杨生煎', dish: 'ซาลาเปาทอดก้นกรอบน้ำซุปฉ่ำ ราคาประหยัด อร่อยทุกสาขา', price: '20–35 หยวน/คน', map: 'https://www.google.com/maps/search/?api=1&query=Yang\'s+Fried+Dumpling+East+Nanjing+Road+Shanghai' },
+      { cat: 'สตรีทฟู้ดและของฝาก', name: 'International Hotel Bakery', zh: '国际饭店西饼屋', dish: 'ขนมผีเสื้อ (Butterfly Pastry) ของฝากอันดับ 1 ของเซี่ยงไฮ้', price: '32 หยวน/ถุง', map: 'https://www.google.com/maps/search/?api=1&query=Park+Hotel+Shanghai+Bakery' }
     ];
 
-    const survivalPhrases = [
-      // หมวด 1: สนามบิน & ตม. (7 ประโยค)
-      { cat: 'airport', thai: 'มาเที่ยวครับ / ค่ะ (วัตถุประสงค์การเดินทาง)', jp: '観光に来ました。', reading: 'คัง-โค นิ คิ-มะ-ชิ-ตะ' },
-      { cat: 'airport', thai: 'มาพักทั้งหมด 5 วัน 4 คืนครับ / ค่ะ', jp: '4泊5日で滞在します。', reading: 'ยน-ฮะ-คุ อิส-สึ-กะ เดะ ไท-ไซ ชิ-มัส' },
-      { cat: 'airport', thai: 'พักที่โรงแรมย่านอุเอโนะและคาวากุจิโกะครับ / ค่ะ', jp: '上野と河口湖のホテルに泊まります。', reading: 'อุ-เอะ-โนะ โตะ คะ-วะ-งุ-จิ-โกะ โนะ โฮ-เทะ-รุ นิ โทะ-มะ-ริ-มัส' },
-      { cat: 'airport', thai: 'นี่คือตั๋วเครื่องบินขากลับและใบจองโรงแรมครับ / ค่ะ', jp: '帰りの航空券とホテルの予約確認書です。', reading: 'คา-เอะ-ริ โนะ โค-คู-เคน โตะ โฮ-เทะ-รุ โนะ โยะ-ยะ-คุ คะ-คุ-นิน-โชะ เดส' },
-      { cat: 'airport', thai: 'มาเที่ยวด้วยกัน 2 คนครับ / ค่ะ', jp: '二人で旅行に来ました。', reading: 'ฟุ-ตะ-ริ เดะ เรียว-โค นิ คิ-มะ-ชิ-ตะ' },
-      { cat: 'airport', thai: 'ไม่มีของต้องสำแดงครับ / ค่ะ', jp: '申告するものはありません。', reading: 'ชิน-โค-คุ ซุ-รุ โมะ-โนะ วะ อะ-ริ-มะ-เซน' },
-      { cat: 'airport', thai: 'ชานชาลารถไฟ Keisei Skyliner ไปอุเอโนะอยู่ทางไหนครับ / ค่ะ', jp: '上野行きの京成スカイライナーの乗り場はどこですか？', reading: 'อุ-เอะ-โนะ ยุ-คิ โนะ เค-เซ สึ-ไค-ไร-นา โนะ โนะ-ริ-บะ วะ โดะ-โคะ เดส-ก๊ะ' },
-
-      // หมวด 2: รถไฟ & รถบัสไปฟูจิ (8 ประโยค)
-      { cat: 'transit', thai: 'รถไฟขบวนนี้ไปชินจูกุ / อุเอโนะ ไหมครับ / ค่ะ', jp: 'この電車は新宿・上野に行きますか？', reading: 'โค-โนะ เดน-ฉะ วะ ชิน-จู-กุ / อุ-เอะ-โนะ นิ อิ-คิ-มัส-ก๊ะ' },
-      { cat: 'transit', thai: 'ต้องเปลี่ยนขบวนที่สถานีไหนครับ / ค่ะ', jp: 'どの駅で乗り換えればいいですか？', reading: 'โดะ-โนะ เอะ-คิ เดะ โนะ-ริ-คะ-เอะ-เระ-บะ อี เดส-ก๊ะ' },
-      { cat: 'transit', thai: 'ขอซื้อบัตรเติมเงิน Suica 2 ใบครับ / ค่ะ', jp: 'Suicaを2枚ください。', reading: 'ซุย-กะ โอะ นิ-ไม คุ-ดะ-ไซ' },
-      { cat: 'transit', thai: 'ช่วยเติมเงินเข้าบัตร Suica ให้หน่อยครับ / ค่ะ', jp: 'Suicaにチャージしたいです。', reading: 'ซุย-กะ นิ ชา-จิ ชิ-ไต เดส' },
-      { cat: 'transit', thai: 'ป้ายรถบัสไปคาวากุจิโกะ (Busta Shinjuku) อยู่ตรงไหนครับ / ค่ะ', jp: '河口湖行きのバス停はどこですか？', reading: 'คะ-วะ-งุ-จิ-โกะ ยุ-คิ โนะ บะ-สึ-เต วะ โดะ-โคะ เดส-ก๊ะ' },
-      { cat: 'transit', thai: 'รถบัส Red Line ไปสวนโออิชิ ขึ้นที่ป้ายเบอร์ไหนครับ / ค่ะ', jp: '大石公園行きのレッドラインは何番乗り場ですか？', reading: 'โอ-อิ-ชิ โค-เอน ยุ-คิ โนะ เรด-โดะ-ไรน์ วะ นัน-บัง โนะ-ริ-บะ เดส-ก๊ะ' },
-      { cat: 'transit', thai: 'รถบัสคันนี้ไปหมู่บ้านน้ำใสโอชิโนะ ฮักไก ไหมครับ / ค่ะ', jp: 'このバスは忍野八海に行きますか？', reading: 'โค-โนะ บะ-สึ วะ โอะ-ชิ-โนะ ฮัก-ไก นิ อิ-คิ-มัส-ก๊ะ' },
-      { cat: 'transit', thai: 'รบกวนไปส่งที่โรงแรมนี้หน่อยครับ / ค่ะ (ยื่นให้แท็กซี่)', jp: 'このホテルまでお願いします。', reading: 'โค-โนะ โฮ-เทะ-รุ มะ-เดะ โอะ-เนะ-ไง ชิ-มัส' },
-
-      // หมวด 3: โรงแรม ฝากกระเป๋า & เช็กอิน (7 ประโยค)
-      { cat: 'hotel', thai: 'ขอเช็กอินครับ / ค่ะ จองไว้ในชื่อนี้', jp: 'チェックインをお願いします。この名前で予約しています。', reading: 'เช็ก-คุ-อิน โอะ โอะ-เนะ-ไง ชิ-มัส โค-โนะ นะ-มะ-เอะ เดะ โยะ-ยะ-คุ ชิ-เตะ อิ-มัส' },
-      { cat: 'hotel', thai: 'พรุ่งนี้จะกลับมาพักที่นี่อีก ขอฝากกระเป๋าใบใหญ่ไว้ 1 คืนได้ไหมครับ / ค่ะ', jp: '明日またこちらに泊まります。大きいスーツケースを1泊預けてもいいですか？', reading: 'อะ-ชิ-ตะ มะ-ตะ โคะ-จิ-ระ นิ โทะ-มะ-ริ-มัส โอ-คี ซู-สึ-เค-สึ โอะ อิป-ปะ-คุ อะ-ซึ-เคะ-เตะ โมะ อี เดส-ก๊ะ' },
-      { cat: 'hotel', thai: 'ขอฝากกระเป๋าก่อนเวลาเช็กอินได้ไหมครับ / ค่ะ', jp: 'チェックイン前に荷物を預かってもらえますか？', reading: 'เช็ก-คุ-อิน มะ-เอะ นิ นิ-โมะ-สึ โอะ อะ-ซึ-คัต-เตะ โมะ-ระ-เอะ-มัส-ก๊ะ' },
-      { cat: 'hotel', thai: 'เช็กเอาต์แล้ว ขอฝากกระเป๋าไว้ถึงช่วงบ่ายได้ไหมครับ / ค่ะ', jp: 'チェックアウト後、午後まで荷物を預けられますか？', reading: 'เช็ก-คุ-เอา-โตะ โงะ โกะ-โงะ มะ-เดะ นิ-โมะ-สึ โอะ อะ-ซึ-เคะ-ระ-เระ-มัส-ก๊ะ' },
-      { cat: 'hotel', thai: 'ขอรหัส Wi-Fi ของโรงแรมหน่อยครับ / ค่ะ', jp: 'Wi-Fiのパスワードを教えてください。', reading: 'ไว-ไฟ โนะ พา-สึ-วา-โดะ โอะ โอะ-ชิ-เอะ-เตะ คุ-ดะ-ไซ' },
-      { cat: 'hotel', thai: 'ขอผ้าเช็ดตัวและน้ำดื่มเพิ่มได้ไหมครับ / ค่ะ', jp: 'タオルとお水を追加でもらえますか？', reading: 'ทะ-โอะ-รุ โตะ โอะ-มิ-ซึ โอะ ซุย-คะ เดะ โมะ-ระ-เอะ-มัส-ก๊ะ' },
-      { cat: 'hotel', thai: 'ขอเช็กเอาต์ครับ / ค่ะ นี่คือกุญแจห้อง', jp: 'チェックアウトをお願いします。鍵です。', reading: 'เช็ก-คุ-เอา-โตะ โอะ โอะ-เนะ-ไง ชิ-มัส คะ-งิ เดส' },
-
-      // หมวด 4: เรียวกัง & ออนเซ็น (8 ประโยคใหม่!)
-      { cat: 'ryokan', thai: 'มีรถรับ-ส่ง (Shuttle Bus) จากสถานีคาวากุจิโกะไหมครับ / ค่ะ', jp: '河口湖駅からの無料送迎バスはありますか？', reading: 'คะ-วะ-งุ-จิ-โกะ เอะ-คิ คะ-ระ โนะ มุ-เรียว โซ-เก บะ-สึ วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'บ่อออนเซ็นเปิดให้แช่กี่โมงถึงกี่โมงครับ / ค่ะ', jp: '温泉は何時から何時まで利用できますか？', reading: 'อน-เซน วะ นัน-จิ คะ-ระ นัน-จิ มะ-เดะ ริ-โย เดะ-คิ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'มีบ่อออนเซ็นส่วนตัว (Kashikiri Onsen) ให้จองไหมครับ / ค่ะ', jp: '貸切温泉はありますか？予約が必要ですか？', reading: 'คะ-ชิ-คิ-ริ อน-เซน วะ อะ-ริ-มัส-ก๊ะ โยะ-ยะ-คุ งะ ฮิ-สึ-โย เดส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'มีรอยสักเล็กๆ สามารถลงแช่ออนเซ็นได้ไหม (มีแผ่นแปะปิดรอยสักไหม)', jp: '小さいタトゥーがありますが、温泉に入れますか？カバーシールはありますか？', reading: 'จี-ไซ ทะ-ทู งะ อะ-ริ-มัส-งะ อน-เซน นิ ไฮ-เระ-มัส-ก๊ะ คะ-บา ชี-รุ วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'มื้อเย็น (ไคเซกิ) และมื้อเช้า เสิร์ฟกี่โมงและทานที่ไหนครับ / ค่ะ', jp: '夕食と朝食は何時にどこでいただけますか？', reading: 'ยู-โชะ-คุ โตะ โจ-โชะ-คุ วะ นัน-จิ นิ โดะ-โคะ เดะ อิ-ตะ-ดะ-เคะ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'ขอเปลี่ยนไซส์ชุดยูกาตะเป็นไซส์ M / L หน่อยได้ไหมครับ / ค่ะ', jp: '浴衣をMサイズ・Lサイズに交換してもらえますか？', reading: 'ยุ-กะ-ตะ โอะ เอ็ม-ไซ-ซึ / แอล-ไซ-ซึ นิ โค-คัง ชิ-เตะ โมะ-ระ-เอะ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'ต้องนำผ้าเช็ดตัวจากในห้องพักไปที่บ่อออนเซ็นด้วยไหมครับ / ค่ะ', jp: '部屋のタオルを温泉に持っていく必要がありますか？', reading: 'เฮะ-ยะ โนะ ทะ-โอะ-รุ โอะ อน-เซน นิ มต-เตะ อิ-คุ ฮิ-สึ-โย งะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'ryokan', thai: 'ขอจองรอบรถส่งกลับสถานีคาวากุจิโกะพรุ่งนี้เช้าครับ / ค่ะ', jp: '明日の朝、駅までの送迎バスを予約したいです。', reading: 'อะ-ชิ-ตะ โนะ อะ-สะ เอะ-คิ มะ-เดะ โนะ โซ-เก บะ-สึ โอะ โยะ-ยะ-คุ ชิ-ไต เดส' },
-
-      // หมวด 5: ร้านอาหาร & คาเฟ่ (9 ประโยค)
-      { cat: 'food', thai: 'มา 2 คนครับ / ค่ะ มีโต๊ะว่างไหม', jp: '2人です。席は空いていますか？', reading: 'ฟุ-ตะ-ริ เดส เซะ-คิ วะ อะ-อิ-เตะ อิ-มัส-ก๊ะ' },
-      { cat: 'food', thai: 'ขอดูเมนูภาษาอังกฤษ หรือเมนูที่มีรูปภาพหน่อยครับ / ค่ะ', jp: '英語か写真付きのメニューはありますか？', reading: 'เอ-โงะ คะ ฉะ-ชิน สึ-คิ โนะ เมะ-นิว วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'food', thai: 'ขอสั่งอันนี้ 2 ที่ครับ / ค่ะ (พร้อมชี้รูปในเมนู)', jp: 'これを2つください。', reading: 'โค-เระ โอะ ฟุ-ตะ-สึ คุ-ดะ-ไซ' },
-      { cat: 'food', thai: 'เมนูแนะนำของร้านนี้คืออะไรครับ / ค่ะ', jp: 'このお店のおすすめは何ですか？', reading: 'โค-โนะ โอะ-มิ-เสะ โนะ โอะ-สึ-สึ-เมะ วะ นัน เดส-ก๊ะ' },
-      { cat: 'food', thai: 'ไม่ทานเนื้อวัวครับ / ค่ะ มีเมนูหมูหรือไก่ไหม', jp: '牛肉が食べられません。豚肉か鶏肉はありますか？', reading: 'กิว-นิ-คุ งะ ทะ-เบะ-ระ-เระ-มะ-เซน บุ-ตะ-นิ-คุ คะ โทะ-ริ-นิ-คุ วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'food', thai: 'ไม่ใส่ผักชี / ไม่ใส่ต้นหอมครับ / ค่ะ', jp: 'パクチーとネギ抜きでお願いします。', reading: 'พะ-คุ-ชี โตะ เนะ-งิ นุ-คิ เดะ โอะ-เนะ-ไง ชิ-มัส' },
-      { cat: 'food', thai: 'ขอน้ำเปล่า 2 แก้วครับ / ค่ะ', jp: 'お水を2つください。', reading: 'โอะ-มิ-ซึ โอะ ฟุ-ตะ-สึ คุ-ดะ-ไซ' },
-      { cat: 'food', thai: 'อร่อยมากครับ / ค่ะ ขอบคุณสำหรับอาหาร', jp: 'とても美味しかったです。ごちそうさまでした！', reading: 'โทะ-เตะ-โมะ โอะ-อิ-ชิ-คัต-ตะ เดส โกะ-จิ-โซ-ซะ-มะ เด-ชิ-ตะ' },
-      { cat: 'food', thai: 'ขอเช็กบิล (คิดเงิน) ด้วยครับ / ค่ะ', jp: 'お会計をお願いします。', reading: 'โอะ-ไค-เค โอะ โอะ-เนะ-ไง ชิ-มัส' },
-
-      // หมวด 6: ช้อปปิ้ง & Tax-Free (7 ประโยค)
-      { cat: 'shopping', thai: 'อันนี้ราคาเท่าไหร่ครับ / ค่ะ', jp: 'これはいくらですか？', reading: 'โค-เระ วะ อิ-คุ-ระ เดส-ก๊ะ' },
-      { cat: 'shopping', thai: 'ร้านนี้ทำ Tax-Free (ปลอดภาษี) ได้ไหมครับ / ค่ะ', jp: 'ここは免税（Tax-Free）ができますか？', reading: 'โค-โคะ วะ เมน-เซ (แท็กซ์-ฟรี) งะ เดะ-คิ-มัส-ก๊ะ' },
-      { cat: 'shopping', thai: 'เคาน์เตอร์ทำเรื่องคืนภาษี (Tax-Free) อยู่ชั้นไหนครับ / ค่ะ', jp: '免税カウンターは何階ですか？', reading: 'เมน-เซ เคาน์-ตา วะ นัน-ไก เดส-ก๊ะ' },
-      { cat: 'shopping', thai: 'มีไซส์ใหญ่กว่านี้ / เล็กกว่านี้ไหมครับ / ค่ะ', jp: 'これより大きいサイズ・小さいサイズはありますか？', reading: 'โค-เระ โยะ-ริ โอ-คี ไซ-ซึ / จี-ไซ ไซ-ซึ วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'shopping', thai: 'ขอลองสวมดูได้ไหมครับ / ค่ะ', jp: '試着してもいいですか？', reading: 'ชิ-ฉะ-คุ ชิ-เตะ โมะ อี เดส-ก๊ะ' },
-      { cat: 'shopping', thai: 'มีของใหม่ในสต็อกไหมครับ / ค่ะ', jp: '新しい在庫はありますか？', reading: 'อะ-ตะ-ระ-ชี ไซ-โค วะ อะ-ริ-มัส-ก๊ะ' },
-      { cat: 'shopping', thai: 'จ่ายด้วยบัตรเครดิต / บัตร Suica ได้ไหมครับ / ค่ะ', jp: 'クレジットカードやSuicaは使えますか？', reading: 'คุ-เระ-จิต-โตะ คา-โดะ ยะ ซุย-กะ วะ สึ-คะ-เอะ-มัส-ก๊ะ' },
-
-      // หมวด 7: ร้านสะดวกซื้อ (6 ประโยค)
-      { cat: 'konbini', thai: 'อุ่นร้อนให้หน่อยครับ / ค่ะ', jp: '温めてください。', reading: 'อะ-ตะ-ตะ-เมะ-เตะ คุ-ดะ-ไซ' },
-      { cat: 'konbini', thai: 'ไม่ต้องอุ่นครับ / ค่ะ', jp: '温めなくて大丈夫です。', reading: 'อะ-ตะ-ตะ-เมะ-นะ-คุ-เตะ ได-โจ-บุ เดส' },
-      { cat: 'konbini', thai: 'ขอถุงพลาสติกด้วยครับ / ค่ะ', jp: 'レジ袋をください。', reading: 'เระ-จิ-บุ-คุ-โระ โอะ คุ-ดะ-ไซ' },
-      { cat: 'konbini', thai: 'ไม่รับถุงครับ / ค่ะ', jp: '袋はいりません。', reading: 'ฟุ-คุ-โระ วะ อิ-ริ-มะ-เซน' },
-      { cat: 'konbini', thai: 'ขอตะเกียบ / ช้อน 2 คู่ครับ / ค่ะ', jp: 'お箸とスプーンを2つください。', reading: 'โอะ-ฮะ-ชิ โตะ สึ-ปูน โอะ ฟุ-ตะ-สึ คุ-ดะ-ไซ' },
-      { cat: 'konbini', thai: 'ขอซื้อไก่ทอด Famichiki 2 ชิ้นครับ / ค่ะ', jp: 'ファミチキを2つください。', reading: 'ฟะ-มิ-จิ-คิ โอะ ฟุ-ตะ-สึ คุ-ดะ-ไซ' },
-
-      // หมวด 8: ถ่ายรูป & มารยาท (6 ประโยค)
-      { cat: 'photo', thai: 'รบกวนช่วยถ่ายรูปให้พวกเรา 2 คนหน่อยได้ไหมครับ / ค่ะ', jp: 'すみません、2人の写真を撮ってもらえますか？', reading: 'สึ-มิ-มะ-เซน ฟุ-ตะ-ริ โนะ ฉะ-ชิน โอะ ทต-เตะ โมะ-ระ-เอะ-มัส-ก๊ะ' },
-      { cat: 'photo', thai: 'กดปุ่มนี้ได้เลยครับ / ค่ะ', jp: 'このボタンを押してください。', reading: 'โค-โนะ โบะ-ตัน โอะ โอะ-ชิ-เตะ คุ-ดะ-ไซ' },
-      { cat: 'photo', thai: 'ตรงนี้ถ่ายรูปได้ไหมครับ / ค่ะ', jp: 'ここで写真を撮ってもいいですか？', reading: 'โค-โคะ เดะ ฉะ-ชิน โอะ ทต-เตะ โมะ อี เดส-ก๊ะ' },
-      { cat: 'photo', thai: 'ขอโทษครับ / ค่ะ (ใช้ขอทางหรือเรียกพนักงาน)', jp: 'すみません。', reading: 'สึ-มิ-มะ-เซน' },
-      { cat: 'photo', thai: 'ขอบคุณมากครับ / ค่ะ', jp: 'ありがとうございます。', reading: 'อะ-ริ-งะ-โต โกะ-ไซ-มัส' },
-      { cat: 'photo', thai: 'ไม่เป็นไรครับ / ค่ะ (ปฏิเสธอย่างสุภาพ)', jp: '大丈夫です。ありがとうございます。', reading: 'ได-โจ-บุ เดส อะ-ริ-งะ-โต โกะ-ไซ-มัส' },
-
-      // หมวด 9: ขอความช่วยเหลือ & ฉุกเฉิน (6 ประโยค)
-      { cat: 'help', thai: 'ขอโทษครับ / ค่ะ รบกวนช่วยหน่อยได้ไหม', jp: 'すみません、ちょっと助けていただけますか？', reading: 'สึ-มิ-มะ-เซน ชต-โตะ ทะ-สึ-เคะ-เตะ อิ-ตะ-ดะ-เคะ-มัส-ก๊ะ' },
-      { cat: 'help', thai: 'ห้องน้ำอยู่ตรงไหนครับ / ค่ะ', jp: 'トイレはどこですか？', reading: 'โท-อิ-เระ วะ โดะ-โคะ เดส-ก๊ะ' },
-      { cat: 'help', thai: 'ฉันหลงทางครับ / ค่ะ อยากไปสถานที่นี้ (ยื่นแผนที่ให้ดู)', jp: '道に迷いました。ここに行きたいです。', reading: 'มิ-จิ นิ มะ-โย-อิ-มะ-ชิ-ตะ โค-โคะ นิ อิ-คิ-ไต เดส' },
-      { cat: 'help', thai: 'ทำของหาย / ลืมกระเป๋าไว้บนรถไฟครับ / ค่ะ', jp: '電車に荷物を忘れました。', reading: 'เดน-ฉะ นิ นิ-โมะ-สึ โอะ วะ-สึ-เระ-มะ-ชิ-ตะ' },
-      { cat: 'help', thai: 'รู้สึกไม่สบาย / ปวดหัว ขอซื้อยาหน่อยครับ / ค่ะ', jp: '体調が悪いです。薬を買いたいです。', reading: 'ไท-โจ งะ วะ-รุย เดส คุ-สึ-ริ โอะ ไค-ไต เดส' },
-      { cat: 'help', thai: 'ช่วยเรียกรถพยาบาล / ตำรวจให้หน่อยครับ / ค่ะ', jp: '救急車・警察を呼んでください！', reading: 'คิว-คิว-ฉะ / เค-ซะ-สึ โอะ ยน-เดะ คุ-ดะ-ไซ' }
+    const PHOTO_SPOTS_DATA = [
+      { no: 1, title: 'เดอะบันด์ (The Bund)', time: '18:30 – 21:30 น. (กลางคืน)', tip: 'ยืนริมรั้วฝั่งไว่ทาน ถ่ายย้อนไปฝั่งผู่ตงเก็บหอไข่มุกและตึกระฟ้าครบในเฟรมเดียว', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Bund,_Shanghai_at_night.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=The+Bund+Shanghai' },
+      { no: 2, title: 'สะพานเก้าเลี้ยว สวนอวี้หยวน', time: '15:00 – 17:30 น. (บ่ายแก่)', tip: 'ถ่ายศาลาจีนโบราณคู่กับฉากหลังตึกระฟ้าสมัยใหม่ด้านหลัง สวยคลาสสิกมาก', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yu_Garden,_Shanghai_(38043432695).jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Yuyuan+Garden+Shanghai' },
+      { no: 3, title: 'ตึกอู่คัง (Wukang Mansion)', time: '09:00 – 10:30 น. (เช้า)', tip: 'ยืนฝั่งตรงข้ามสี่แยกมุมทแยง ใช้เลนส์มุมกว้างเก็บอาคารทรงหัวเรือเต็มหลัง', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wukang_Mansion,_Shanghai,_May_2016_01.JPG?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Wukang+Mansion+Shanghai' },
+      { no: 4, title: 'นอร์ทบันด์ (มุมโดมเงิน Silver Egg)', time: '17:30 – 19:00 น. (Blue Hour)', tip: 'ถ่ายสะท้อนผิวโดมเงินเห็นหอไข่มุกและตึก 3 พี่น้อง คนน้อยกว่าฝั่งเดอะบันด์มาก', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/North_Bund_Green_Land_202305.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=North+Bund+Green+Land+Shanghai' },
+      { no: 5, title: 'สะพานลอยวงแหวน ลู่เจียจุ่ย', time: '18:00 – 20:00 น. (Blue Hour)', tip: 'มุมเงยถ่ายคู่กลุ่มตึกระฟ้า 3 พี่น้อง (Shanghai Tower, SWFC, Jin Mao) แบบใกล้ชิด', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lujiazui_Skyline_from_Bund.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Lujiazui+Shanghai' },
+      { no: 6, title: 'ปราสาท Shanghai Disneyland', time: '10:00 น. และ 20:30 น. (พลุ)', tip: 'ถ่ายหน้าปราสาท Enchanted Storybook Castle และเก็บภาพพลุ Illuminate! ยามค่ำคืน', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchanted_Storybook_Castle_2018.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Disneyland' },
+      { no: 7, title: 'สะพานฝางเซิง เมืองโบราณจูเจียเจี่ยว', time: '09:30 – 11:30 น. (เช้า)', tip: 'ยืนบนสะพานหินโค้งถ่ายมุมสูงลงมาเห็นคลองโบราณและเรือไม้พายเรียงราย', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Zhujiajiao_Water_Town,_Shanghai.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Zhujiajiao+Water+Town+Shanghai' },
+      { no: 8, title: 'อาคาร Tian An 1000 Trees', time: '14:30 – 16:30 น. (บ่าย)', tip: 'ยืนบนสะพานข้ามคลองซูโจวฝั่งตรงข้าม เพื่อเก็บภาพภูเขาต้นไม้พันต้นเต็มอาคาร', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tian_An_1000_Trees_202203.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Tian+An+1000+Trees+Shanghai' },
+      { no: 9, title: 'วัดจิ้งอัน (Jing\'an Temple)', time: '09:00 – 10:30 น. (เช้า)', tip: 'ถ่ายจากสะพานลอยหน้าวัด ให้เห็นหลังคาสีทองตัดกับตึกระฟ้าสมัยใหม่ด้านหลัง', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jing\'an_Temple,_Shanghai,_China_(2015)_-_12.JPG?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Jing\'an+Temple+Shanghai' },
+      { no: 10, title: 'ถนนคนเดินหนานจิง (แสงไฟนีออน)', time: '18:30 – 21:00 น. (กลางคืน)', tip: 'ถ่ายมุมกว้างกลางถนนเก็บป้ายไฟนีออนสไตล์เซี่ยงไฮ้คลาสสิกและรถรางไฟฟ้า', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/East_Nanjing_Road_at_night.jpg?width=900', map: 'https://www.google.com/maps/search/?api=1&query=Nanjing+Road+Pedestrian+Street+Shanghai' }
     ];
 
+    // =========================================================
+    // 3. คลังประโยคภาษาจีนเอาตัวรอด 96 ประโยค (ครบ 8 หมวด)
+    // =========================================================
+    const PHRASES_DATA = [
+      // หมวด 1: ทักทายและสื่อสารทั่วไป (12)
+      { cat: '1. ทักทาย & ทั่วไป', th: 'สวัสดี', zh: '你好', py: 'Nǐ hǎo', ph: 'หนีห่าว' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ขอบคุณ', zh: '谢谢', py: 'Xièxie', ph: 'เซี่ยเซียะ' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ขอโทษ / รบกวนหน่อย', zh: '不好意思', py: 'Bù hǎoyìsi', ph: 'ปู้ห่าวอี้ซือ' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ไม่เป็นไร', zh: '没关系', py: 'Méi guānxi', ph: 'เหมยกวานซี่' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ฉันเป็นคนไทย', zh: '我是泰国人', py: 'Wǒ shì Tàiguórén', ph: 'หว่อซื่อ ไท่กั๋วเหริน' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ฉันพูดภาษาจีนไม่ได้', zh: '我不会说中文', py: 'Wǒ bù huì shuō Zhōngwén', ph: 'หว่อปู๋ฮุ่ยซัว จงเหวิน' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ช่วยพูดช้าๆ หน่อยได้ไหม', zh: '请说慢一点', py: 'Qǐng shuō màn yīdiǎn', ph: 'ฉิ่งซัว ม่านอี้เตี่ยน' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'เข้าใจแล้ว / โอเค', zh: '明白了 / 好的', py: 'Míngbái le / Hǎo de', ph: 'หมิงไป๋เลอ / ห่าวเตอะ' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ฟังไม่เข้าใจ', zh: '听不懂', py: 'Tīng bù dǒng', ph: 'ทิงปู้ต่ง' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ช่วยฉันหน่อยได้ไหม', zh: '可以帮我吗？', py: 'Kěyǐ bāng wǒ ma?', ph: 'เขออี่ ปังหว่อมา?' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ขอสอบถามหน่อยครับ/ค่ะ', zh: '请问一下', py: 'Qǐngwèn yīxià', ph: 'ฉิ่งเวิ่น อี๋เซี่ย' },
+      { cat: '1. ทักทาย & ทั่วไป', th: 'ไม่ต้องแล้ว ขอบคุณ', zh: '不用了，谢谢', py: 'Bùyòng le, xièxie', ph: 'ปู๋โย่งเลอ เซี่ยเซียะ' },
+
+      // หมวด 2: การเดินทาง รถไฟฟ้า แท็กซี่ ถามทาง (14)
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'พวกเรามี 4 คน', zh: '我们有四个人', py: 'Wǒmen yǒu sì gè rén', ph: 'หว่อเมินโหย่ว ซื่อเก้อเหริน' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ไปที่นี่อย่างไร', zh: '去这里怎么走？', py: 'Qù zhèlǐ zěnme zǒu?', ph: 'ชวี่เจ้อหลี่ เจิ่นเมอโจ่ว?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'สถานีรถไฟใต้ดินอยู่ที่ไหน', zh: '地铁站在哪里？', py: 'Dìtiězhàn zài nǎlǐ?', ph: 'ตี้เถี่ยจ้าน ไจ้หนาหลี่?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ทางออกที่เท่าไร', zh: '几号出口？', py: 'Jǐ hào chūkǒu?', ph: 'จี่ห้าว ชูโข่ว?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'รบกวนไปส่งที่โรงแรมนี้หน่อย', zh: '请送我们去这个酒店', py: 'Qǐng sòng wǒmen qù zhège jiǔdiàn', ph: 'ฉิ่งซ่งหว่อเมิน ชวี่เจ้อเก้อ จิ่วเตี้ยน' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'จอดตรงนี้ได้เลย', zh: '就在这里停吧', py: 'Jiù zài zhèlǐ tíng ba', ph: 'จิ้วไจ้เจ้อหลี่ ถิงปา' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ช่วยเปิดแอร์หน่อยได้ไหม', zh: '可以开一下空调吗？', py: 'Kěyǐ kāi yīxià kōngtiáo ma?', ph: 'เขออี่ คายอี๋เซี่ย คงเถียวมา?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ไปสนามบินผู่ตงใช้เวลานานเท่าไร', zh: '去浦东机场要多久？', py: 'Qù Pǔdōng jīchǎng yào duōjiǔ?', ph: 'ชวี่ผู่ตงจีฉ่าง เย่าตัวจิ่ว?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ตรงไปข้างหน้า', zh: '一直往前走', py: 'Yīzhí wǎng qián zǒu', ph: 'อี้จื๋อ หว่างเฉียนโจ่ว' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'เลี้ยวซ้าย / เลี้ยวขวา', zh: '左转 / 右转', py: 'Zuǒ zhuǎn / Yòu zhuǎn', ph: 'จั่วจ่วน / โย่วจ่วน' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ท่าเรือข้ามฟากอยู่ที่ไหน', zh: '轮渡码头在哪里？', py: 'Lúndù mǎtóu zài nǎlǐ?', ph: 'หลุนตู้ หม่าโถว ไจ้หนาหลี่?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ขึ้นรถไฟชานชาลาไหน', zh: '在哪个站台上车？', py: 'Zài nǎge zhàntái shàngchē?', ph: 'ไจ้หน่าเก้อ จ้านไถ ซั่งเชอ?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ลงสถานีนี้ใช่ไหม', zh: '是在这一站下车吗？', py: 'Shì zài zhè yī zhàn xiàchē ma?', ph: 'ซื่อไจ้เจ้ออี๋จ้าน เซี่ยเชอมา?' },
+      { cat: '2. การเดินทาง & แท็กซี่', th: 'ช่วยเปิดท้ายรถใส่กระเป๋าหน่อย', zh: '请开一下后备箱', py: 'Qǐng kāi yīxià hòubèixiāng', ph: 'ฉิ่งคายอี๋เซี่ย โฮ่วเป้ยเซียง' },
+
+      // หมวด 3: ร้านอาหาร สั่งอาหาร ไม่เผ็ด แพ้อาหาร (18)
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'มีโต๊ะสำหรับ 4 คนไหม', zh: '有四个人的座位吗？', py: 'Yǒu sì gè rén de zuòwèi ma?', ph: 'โหย่ว ซื่อเก้อเหรินเตอะ จั้วเว่ยมา?' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ต้องรอคิวนานไหม', zh: '要排队等多久？', py: 'Yào páiduì děng duōjiǔ?', ph: 'เย่าผายตุ้ย เติ่งตัวจิ่ว?' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'มีเมนูรูปภาพไหม', zh: '有图片菜单吗？', py: 'Yǒu túpiàn càidān ma?', ph: 'โหย่ว ถูเพี่ยนไช่ตันมา?' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'สแกนสั่งอาหารตรงนี้ใช่ไหม', zh: '是在这里扫码点餐吗？', py: 'Shì zài zhèlǐ sǎomǎ diǎncān ma?', ph: 'ซื่อไจ้เจ้อหลี่ สาวหม่า เตี่ยนชานมา?' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'เมนูแนะนำของร้านคืออะไร', zh: '你们的招牌菜是什么？', py: 'Nǐmen de zhāopáicài shì shénme?', ph: 'หนี่เมินเตอะ เจาผายไช่ ซื่อเสินเมอ?' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ขอจานนี้ 1 ที่', zh: '我要一份这个', py: 'Wǒ yào yī fèn zhège', ph: 'หว่อเย่า อี๋เฟิ่น เจ้อเก้อ' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ไม่ใส่เผ็ดเลย', zh: '不要辣', py: 'Bù yào là', ph: 'ปู๋เย่าล่า' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'เผ็ดน้อย', zh: '微辣', py: 'Wēi là', ph: 'เวยล่า' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'เผ็ดปานกลาง', zh: '中辣', py: 'Zhōng là', ph: 'จงล่า' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ไม่ใส่ผักชี', zh: '不要香菜', py: 'Bù yào xiāngcài', ph: 'ปู๋เย่า เซียงไช่' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ไม่ใส่ต้นหอม / กระเทียม', zh: '不要葱 / 不要蒜', py: 'Bù yào cōng / Bù yào suàn', ph: 'ปู๋เย่า ชง / ปู๋เย่า ซ่วน' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ฉันไม่กินเนื้อวัว', zh: '我不吃牛肉', py: 'Wǒ bù chī niúròu', ph: 'หว่อปู้ชือ หนิวโร่ว' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ฉันไม่กินเนื้อหมู', zh: '我不吃猪肉', py: 'Wǒ bù chī zhūròu', ph: 'หว่อปู้ชือ จูโร่ว' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ฉันแพ้อาหารทะเล / แพ้ถั่ว', zh: '我对海鲜 / 花生过敏', py: 'Wǒ duì hǎixiān / huāshēng guòmǐn', ph: 'หว่อตุ้ย ไห่เซียน / ฮวาเซิง กั้วหมิ่น' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ขอน้ำแข็งหน่อย', zh: '请给我加冰', py: 'Qǐng gěi wǒ jiā bīng', ph: 'ฉิ่งเก๋ยหว่อ เจียปิง' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'ขอทิชชู / ตะเกียบหน่อย', zh: '请给我纸巾 / 筷子', py: 'Qǐng gěi wǒ zhǐjīn / kuàizi', ph: 'ฉิ่งเก๋ยหว่อ จื่อจิน / ไคว่จึ' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'เก็บเงินด้วยครับ/ค่ะ', zh: '买单 / 结账', py: 'Mǎidān / Jiézhàng', ph: 'ใหม่ตัน / เจี๋ยจ้าง' },
+      { cat: '3. ร้านอาหาร & รสชาติ', th: 'อร่อยมาก!', zh: '很好吃！', py: 'Hěn hǎochī!', ph: 'เหินห่าวชือ!' },
+
+      // หมวด 4: ช้อปปิ้ง ต่อราคา จ่าย Alipay (10)
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'อันนี้ราคาเท่าไร', zh: '这个多少钱？', py: 'Zhège duōshǎo qián?', ph: 'เจ้อเก้อ ตัวเส่าเฉียน?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'แพงเกินไป ลดหน่อยได้ไหม', zh: '太贵了，可以便宜一点吗？', py: 'Tài guì le, kěyǐ piányi yīdiǎn ma?', ph: 'ไท่กุ้ยเลอ เขออี่เผียนอี๋อี้เตี่ยนมา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'จ่ายผ่าน Alipay ได้ไหม', zh: '可以用支付宝吗？', py: 'Kěyǐ yòng Zhīfùbǎo ma?', ph: 'เขออี่โย่ง จือฟู่เป่ามา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'จ่ายผ่าน WeChat Pay ได้ไหม', zh: '可以用微信支付吗？', py: 'Kěyǐ yòng Wēixìn zhīfù ma?', ph: 'เขออี่โย่ง เวยซิ่น จือฟู่มา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'สแกนจ่ายตรงไหน', zh: '在哪里扫码付款？', py: 'Zài nǎlǐ sǎomǎ fùkuǎn?', ph: 'ไจ้หนาหลี่ สาวหม่า ฟู่ข่วน?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'มีสีอื่นไหม', zh: '有别的颜色吗？', py: 'Yǒu bié de yánsè ma?', ph: 'โหย่ว เปี๋ยเตอะ เหยียนเซ่อมา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'มีไซซ์อื่นไหม', zh: '有别的码吗？', py: 'Yǒu bié de mǎ ma?', ph: 'โหย่ว เปี๋ยเตอะ หม่ามา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'ขอลองใส่ได้ไหม', zh: '可以试穿一下吗？', py: 'Kěyǐ shìchuān yīxià ma?', ph: 'เขออี่ ซื่อชวน อี๋เซี่ยมา?' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'ขอถุงหิ้วหน่อย', zh: '请给我一个袋子', py: 'Qǐng gěi wǒ yīgè dàizi', ph: 'ฉิ่งเก๋ยหว่อ อี๋เก้อ ไต้จึ' },
+      { cat: '4. ช้อปปิ้ง & Alipay', th: 'แค่ดูเฉยๆ ขอบคุณ', zh: '我只是看看，谢谢', py: 'Wǒ zhǐshì kànkan, xièxie', ph: 'หว่อจื่อซื่อ คั่นคั่น เซี่ยเซียะ' },
+
+      // หมวด 5: โรงแรม เช็กอิน ฝากกระเป๋า 4 คน (10)
+      { cat: '5. โรงแรม & ที่พัก', th: 'จองห้องไว้แล้ว ขอเช็กอิน', zh: '我预订了房间，我要办理入住', py: 'Wǒ yùdìng le fángjiān, wǒ yào bànlǐ rùzhù', ph: 'หว่ออวี้ติ้งเลอ ฝางเจียน หว่อเย่าปั้นหลี่รู่จู้' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ขอห้องพักที่อยู่ใกล้กัน 2 ห้องได้ไหม', zh: '可以安排两间挨着的房间吗？', py: 'Kěyǐ ānpái liǎng jiān āizhe de fángjiān ma?', ph: 'เขออี่อานผาย เหลี่ยงเจียน อายเจอะเตอะ ฝางเจียนมา?' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ขอฝากกระเป๋าไว้ก่อนได้ไหม', zh: '可以先寄存行李吗？', py: 'Kěyǐ xiān jìcún xínglǐ ma?', ph: 'เขออี่ เซียนจี้ฉุน สิงหลี่มา?' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'รหัส WiFi คืออะไร', zh: 'WiFi密码是什么？', py: 'WiFi mìmǎ shì shénme?', ph: 'ไวไฟ มี่หม่า ซื่อเสินเมอ?' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ขอคีย์การ์ดเพิ่มอีกใบ', zh: '请再给我一张房卡', py: 'Qǐng zài gěi wǒ yī zhāng fángkǎ', ph: 'ฉิ่งไจ้ เก๋ยหว่อ อี้จาง ฝางข่า' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ขอน้ำดื่มเพิ่มหน่อย', zh: '请多给我几瓶水', py: 'Qǐng duō gěi wǒ jǐ píng shuǐ', ph: 'ฉิ่งตัวเก๋ยหว่อ จี่ผิงสุ่ย' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ขอผ้าเช็ดตัวเพิ่มหน่อย', zh: '请多给我几条毛巾', py: 'Qǐng duō gěi wǒ jǐ tiáo máojīn', ph: 'ฉิ่งตัวเก๋ยหว่อ จี่เถียว เหมาจิน' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'แอร์ / ห้องน้ำในห้องมีปัญหา', zh: '房间的空调 / 厕所坏了', py: 'Fángjiān de kōngtiáo / cèsuǒ huài le', ph: 'ฝางเจียนเตอะ คงเถียว / เช่อสั่ว ไฮว่เลอ' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'อาหารเช้ากี่โมงถึงกี่โมง', zh: '早餐是几点到几点？', py: 'Zǎocān shì jǐ diǎn dào jǐ diǎn?', ph: 'จ่าวชาน ซื่อจี๋เตี่ยน เต้าจี๋เตี่ยน?' },
+      { cat: '5. โรงแรม & ที่พัก', th: 'ต้องการเช็กเอาต์ครับ/ค่ะ', zh: '我要退房', py: 'Wǒ yào tuìfáng', ph: 'หว่อเย่า ทุ่ยฝาง' },
+
+      // หมวด 6: ดิสนีย์แลนด์ & สถานที่ท่องเที่ยว (12)
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ช่วยถ่ายรูปให้พวกเรา 4 คนหน่อยได้ไหม', zh: '可以帮我们四个人拍张照吗？', py: 'Kěyǐ bāng wǒmen sì gè rén pāi zhāng zhào ma?', ph: 'เขออี่ ปังหว่อเมิน ซื่อเก้อเหริน พายจางเจ้ามา?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'โซน Zootopia ไปทางไหน', zh: '疯狂动物城怎么走？', py: 'Fēngkuáng Dòngwùchéng zěnme zǒu?', ph: 'เฟิงขวง ต้งอู้เฉิง เจิ่นเมอโจ่ว?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'เครื่องเล่นนี้ต้องรอคิวนานไหม', zh: '这个项目要排队多久？', py: 'Zhège xiàngmù yào páiduì duōjiǔ?', ph: 'เจ้อเก้อ เซี่ยงมู่ เย่าผายตุ้ยตัวจิ่ว?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ขบวนพาเหรด / พลุเริ่มกี่โมง', zh: '花车巡游 / 烟花几点开始？', py: 'Huāchē xúnyóu / Yānhuā jǐ diǎn kāishǐ?', ph: 'ฮวาเชอ สวินโหยว / เยียนฮวา จี๋เตี่ยนคายสื่อ?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'มีตู้ล็อกเกอร์ฝากของไหม', zh: '这里有寄存柜吗？', py: 'Zhèlǐ yǒu jìcúnguì ma?', ph: 'เจ้อหลี่ โหย่ว จี้ฉุนกุ้ยมา?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ขอซื้อตั๋วผู้ใหญ่ 4 ใบ', zh: '我要买四张成人票', py: 'Wǒ yào mǎi sì zhāng chéngrén piào', ph: 'หว่อเย่า ใหม่ ซื่อจาง เฉิงเหรินเพี่ยว' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ตั๋วเข้าชมราคาเท่าไร', zh: '门票多少钱？', py: 'Ménpiào duōshǎo qián?', ph: 'เหมินเพี่ยว ตัวเส่าเฉียน?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ตรงนี้ถ่ายรูปได้ไหม', zh: '这里可以拍照吗？', py: 'Zhèlǐ kěyǐ pāizhào ma?', ph: 'เจ้อหลี่ เขออี่ พายเจ้ามา?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ทางเข้า / ทางออกอยู่ตรงไหน', zh: '入口 / 出口在哪里？', py: 'Rùkǒu / Chūkǒu zài nǎlǐ?', ph: 'รู่โข่ว / ชูโข่ว ไจ้หนาหลี่?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'เปิด-ปิดกี่โมง', zh: '几点开门 / 几点关门？', py: 'Jǐ diǎn kāimén / Jǐ diǎn guānmén?', ph: 'จี๋เตี่ยน คายเหมิน / จี๋เตี่ยน กวนเหมิน?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'จุดเติมน้ำดื่มฟรีอยู่ที่ไหน', zh: '免费饮水处在哪里？', py: 'Miǎnfèi yǐnshuǐchù zài nǎlǐ?', ph: 'เหมี่ยนเฟ่ย อิ่นสุ่ยชู่ ไจ้หนาหลี่?' },
+      { cat: '6. ดิสนีย์ & ท่องเที่ยว', th: 'ขอบคุณมาก รูปสวยมากเลย!', zh: '非常感谢，拍得真好看！', py: 'Fēicháng gǎnxiè, pāi de zhēn hǎokàn!', ph: 'เฟยฉาง ก่านเซี่ย พายเตอะเจินห่าวคั่น!' },
+
+      // หมวด 7: คาเฟ่ ชานม & เมืองโบราณ (10)
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'หวานน้อย 30% / 50%', zh: '三分糖 / 半糖', py: 'Sān fēn táng / Bàn táng', ph: 'ซานเฟินถัง / ปั้นถัง' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'ไม่หวานเลย', zh: '不另外加糖 / 无糖', py: 'Bù lìngwài jiātáng / Wú táng', ph: 'ปู้ลิ่งไว่ เจียถัง / อู๋ถัง' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'น้ำแข็งน้อย', zh: '少冰', py: 'Shǎo bīng', ph: 'เส่าปิง' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'ไม่ใส่น้ำแข็ง', zh: '去冰', py: 'Qù bīng', ph: 'ชวี่ปีง' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'เอาแบบเย็น / แบบร้อน', zh: '要冰的 / 要热的', py: 'Yào bīng de / Yào rè de', ph: 'เย่าปิงเตอะ / เย่าเร่อเตอะ' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'ใส่ถุงกลับบ้าน', zh: '打包带走', py: 'Dǎbāo dàizǒu', ph: 'ต่าเปา ไต้โจ่ว' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'เพิ่มไข่มุกด้วย / ไม่ใส่ไข่มุก', zh: '加珍珠 / 不要珍珠', py: 'Jiā zhēnzhū / Bù yào zhēnzhū', ph: 'เจียเจินจู / ปู๋เย่าเจินจู' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'ล่องเรือไม้พายราคาเท่าไร (จูเจียเจี่ยว)', zh: '坐摇橹船多少钱？', py: 'Zuò yáolǔchuán duōshǎo qián?', ph: 'จั้วเหยาหลู่ฉวน ตัวเส่าเฉียน?' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'เหมาเรือ 1 ลำสำหรับ 4 คน', zh: '我们四个人包一条船', py: 'Wǒmen sì gè rén bāo yī tiáo chuán', ph: 'หว่อเมินซื่อเก้อเหริน เปาอี้เถียวฉวน' },
+      { cat: '7. คาเฟ่ & เมืองโบราณ', th: 'ขอหลอดดูดหน่อย', zh: '请给我一根吸管', py: 'Qǐng gěi wǒ yī gēn xīguǎn', ph: 'ฉิ่งเก๋ยหว่อ อี้เกิน ซีก่วน' },
+
+      // หมวด 8: ห้องน้ำ สุขภาพ เหตุฉุกเฉิน (10)
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ห้องน้ำอยู่ที่ไหน', zh: '洗手间在哪里？', py: 'Xǐshǒujiān zài nǎlǐ?', ph: 'สีโส่วเจียน ไจ้หนาหลี่?' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ร้านขายยาอยู่ที่ไหน', zh: '药店在哪里？', py: 'Yàodiàn zài nǎlǐ?', ph: 'เย่าเตี้ยน ไจ้หนาหลี่?' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ฉันรู้สึกไม่สบาย', zh: '我感觉不舒服', py: 'Wǒ gǎnjué bù shūfu', ph: 'หว่อก่านเจวี๋ย ปู้ซูฝุ' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ปวดท้อง / ท้องเสีย', zh: '我肚子痛 / 拉肚子', py: 'Wǒ dùzi tòng / lādùzi', ph: 'หว่อตู้จึท่ง / ลาตู้จึ' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ปวดหัว / เป็นไข้', zh: '我头痛 / 发烧了', py: 'Wǒ tóutòng / fāshāo le', ph: 'หว่อโถวท่ง / ฟาเซาเลอ' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ฉันแพ้ยา', zh: '我对药物过敏', py: 'Wǒ duì yàowù guòmǐn', ph: 'หว่อตุ้ย เย่าอู้ กั้วหมิ่น' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'โรงพยาบาลที่ใกล้ที่สุดอยู่ไหน', zh: '最近的医院在哪里？', py: 'Zuìjìn de yīyuàn zài nǎlǐ?', ph: 'จุ้ยจิ้นเตอะ อีเยวี่ยน ไจ้หนาหลี่?' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'ช่วยด้วย! โทรแจ้งตำรวจให้หน่อย', zh: '救命！请帮我报警', py: 'Jiùmìng! Qǐng bāng wǒ bàojǐng', ph: 'จิ้วมิ่ง! ฉิ่งปังหว่อ เป้าจิ่ง' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'พาสปอร์ตของฉันหาย', zh: '我的护照丢了', py: 'Wǒ de hùzhào diū le', ph: 'หว่อเตอะ ฮู่เจ้า ติวเลอ' },
+      { cat: '8. ห้องน้ำ & ฉุกเฉิน', th: 'แบตหมด ขอชาร์จโทรศัพท์หน่อยได้ไหม', zh: '手机没电了，可以借充电吗？', py: 'Shǒujī méidiàn le, kěyǐ jiè chōngdiàn ma?', ph: 'โส่วจี เหมยเตี้ยนเลอ เขออี่เจี้ย ชงเตี้ยนมา?' }
+    ];
+
+    // =========================================================
+    // 4. ศูนย์รวมลิงก์ Google Maps ทั้งทริป (32 พิกัด)
+    // =========================================================
+    const MAPS_HUB_DATA = [
+      {
+        group: '✈️ สนามบิน & จุดขนส่งหลัก',
+        items: [
+          { name: 'สนามบินนานาชาติเซี่ยงไฮ้ ผู่ตง (PVG)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Pudong+International+Airport' },
+          { name: 'สถานีรถไฟ Maglev (Longyang Road)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Maglev+Longyang+Road+Station' },
+          { name: 'ท่าเรือข้ามฟาก 2 หยวน (Jinling East Rd Ferry)', url: 'https://www.google.com/maps/search/?api=1&query=Jinling+East+Road+Ferry+Shanghai' }
+        ]
+      },
+      {
+        group: '🏨 โซนโรงแรมแนะนำสำหรับ 4 คน',
+        items: [
+          { name: 'โซนถนนหนานจิงตะวันออก (East Nanjing Rd)', url: 'https://www.google.com/maps/search/?api=1&query=East+Nanjing+Road+Shanghai' },
+          { name: 'Waiting Century Hotel (ย่านจิ้งอัน)', url: 'https://www.google.com/maps/search/?api=1&query=Waiting+Century+Hotel+Shanghai+Jing\'an' },
+          { name: 'Ji Hotel Shanghai Yuyuan Garden', url: 'https://www.google.com/maps/search/?api=1&query=Ji+Hotel+Shanghai+Yuyuan+Garden' },
+          { name: 'โซนซินเทียนตี้ / ถนนหวยไห่ (Xintiandi)', url: 'https://www.google.com/maps/search/?api=1&query=Xintiandi+Shanghai' }
+        ]
+      },
+      {
+        group: '🗺️ สถานที่ท่องเที่ยวหลัก (Day 1 – Day 5)',
+        items: [
+          { name: 'สวนอวี้หยวน & ตลาดร้อยปี (Yuyuan Garden)', url: 'https://www.google.com/maps/search/?api=1&query=Yuyuan+Garden+Shanghai' },
+          { name: 'ถนนคนเดินหนานจิง (Nanjing Road)', url: 'https://www.google.com/maps/search/?api=1&query=Nanjing+Road+Pedestrian+Street+Shanghai' },
+          { name: 'เดอะบันด์ (The Bund / ไว่ทาน)', url: 'https://www.google.com/maps/search/?api=1&query=The+Bund+Shanghai' },
+          { name: 'ตึกอู่คัง (Wukang Mansion)', url: 'https://www.google.com/maps/search/?api=1&query=Wukang+Mansion+Shanghai' },
+          { name: 'ถนนอันฝู (Anfu Road)', url: 'https://www.google.com/maps/search/?api=1&query=Anfu+Road+Shanghai' },
+          { name: 'ตรอกศิลปะเถียนจื่อฝาง (Tianzifang)', url: 'https://www.google.com/maps/search/?api=1&query=Tianzifang+Shanghai' },
+          { name: 'ย่านลู่เจียจุ่ย (Lujiazui Skyline)', url: 'https://www.google.com/maps/search/?api=1&query=Lujiazui+Shanghai' },
+          { name: 'เซี่ยงไฮ้ดิสนีย์แลนด์ (Shanghai Disneyland)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Disneyland' },
+          { name: 'พิพิธภัณฑ์เซี่ยงไฮ้ฝั่งตะวันออก (ทางเลือก B)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Museum+East' },
+          { name: 'West Bund Art Center (ทางเลือก B)', url: 'https://www.google.com/maps/search/?api=1&query=West+Bund+Art+Center+Shanghai' },
+          { name: 'ตึก Shanghai Tower (ทางเลือก B)', url: 'https://www.google.com/maps/search/?api=1&query=Shanghai+Tower' },
+          { name: 'เมืองโบราณจูเจียเจี่ยว (Zhujiajiao)', url: 'https://www.google.com/maps/search/?api=1&query=Zhujiajiao+Water+Town+Shanghai' },
+          { name: 'อาคาร Tian An 1000 Trees', url: 'https://www.google.com/maps/search/?api=1&query=Tian+An+1000+Trees+Shanghai' },
+          { name: 'ย่านศิลปะ M50 Creative Park', url: 'https://www.google.com/maps/search/?api=1&query=M50+Creative+Park+Shanghai' },
+          { name: 'นอร์ทบันด์ (North Bund Green Land)', url: 'https://www.google.com/maps/search/?api=1&query=North+Bund+Green+Land+Shanghai' },
+          { name: 'Rockbund Shanghai', url: 'https://www.google.com/maps/search/?api=1&query=Rockbund+Shanghai' },
+          { name: 'วัดจิ้งอัน (Jing\'an Temple)', url: 'https://www.google.com/maps/search/?api=1&query=Jing\'an+Temple+Shanghai' },
+          { name: 'Starbucks Reserve Roastery Shanghai', url: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Reserve+Roastery+Shanghai' }
+        ]
+      },
+      {
+        group: '🍜 ร้านอาหาร คาเฟ่ & ของฝากเด็ด',
+        items: [
+          { name: 'Jia Jia Tang Bao (เสี่ยวหลงเปาไส้มันปู)', url: 'https://www.google.com/maps/search/?api=1&query=Jia+Jia+Tang+Bao+Huanghe+Road+Shanghai' },
+          { name: 'Yang\'s Fried Dumpling (ซาลาเปาทอด)', url: 'https://www.google.com/maps/search/?api=1&query=Yang\'s+Fried+Dumpling+East+Nanjing+Road+Shanghai' },
+          { name: 'Henjiuyichian (ปิ้งย่างเนื้อแกะ)', url: 'https://www.google.com/maps/search/?api=1&query=Henjiuyichian+People\'s+Square+Shanghai' },
+          { name: 'Xie San Bao (บะหมี่มันปู)', url: 'https://www.google.com/maps/search/?api=1&query=Xie+San+Bao+Shanghai' },
+          { name: 'Fei Da Chu (หมูผัดพริกหูหนาน)', url: 'https://www.google.com/maps/search/?api=1&query=Fei+Da+Chu+Shanghai' },
+          { name: 'Lai Lai Xiao Long (เสี่ยวหลงเปามิชลิน)', url: 'https://www.google.com/maps/search/?api=1&query=Lai+Lai+Xiao+Long+Shanghai' },
+          { name: 'International Hotel Bakery (ขนมผีเสื้อ)', url: 'https://www.google.com/maps/search/?api=1&query=Park+Hotel+Shanghai+Bakery' }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 5. ฟังก์ชันเรนเดอร์ข้อมูลแต่ละส่วน
+    // =========================================================
     let activeDayFilter = 'all';
-    let activeCategory = 'all';
-
-    // 4. ฟังก์ชันเรนเดอร์การ์ดโรงแรมทั้ง 2 โซน
-    function renderHotels() {
-      const cardTemplate = h => `
-        <div class="avoid-break bg-white rounded-2xl overflow-hidden border border-[#E4DDD2] shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="relative h-36 bg-indigojp/10">
-              <img src="${h.image}"
-                   onerror="this.onerror=null;this.src='https://placehold.co/600x350/1D3557/FAF6F0?text=${h.fallback}';"
-                   alt="${h.name}" class="w-full h-full object-cover">
-              <span class="absolute top-2.5 left-2.5 ${h.badgeColor} font-heading text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">${h.badge}</span>
-            </div>
-            <div class="p-4">
-              <h4 class="font-heading font-bold text-indigojp text-base leading-snug">${h.name}</h4>
-              <p class="text-sm text-gray-700 mt-1.5 leading-relaxed">${h.desc}</p>
-            </div>
-          </div>
-          <div class="px-4 pb-4 pt-2 border-t border-gray-100 space-y-2.5">
-            <div>
-              <span class="text-[11px] text-gray-500 font-heading block">ราคาเฉลี่ย/คืน (2 คน)</span>
-              <span class="font-heading font-bold text-vermilion text-base">${h.price}</span>
-            </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.query)}" target="_blank" rel="noopener noreferrer"
-               class="w-full inline-flex items-center justify-center gap-1.5 bg-indigojp hover:bg-vermilion text-white font-heading text-xs font-semibold py-2 px-3 rounded-xl transition">
-              📍 เปิด Google Maps
-            </a>
-          </div>
-        </div>
-      `;
-      document.getElementById('fuji-hotels-grid').innerHTML = fujiHotels.map(cardTemplate).join('');
-      document.getElementById('tokyo-hotels-grid').innerHTML = tokyoHotels.map(cardTemplate).join('');
-    }
-
-    function switchHotelZone(zone) {
-      const fujiEl = document.getElementById('zone-fuji');
-      const tokyoEl = document.getElementById('zone-tokyo');
-      const btnFuji = document.getElementById('btn-zone-fuji');
-      const btnTokyo = document.getElementById('btn-zone-tokyo');
-
-      if (zone === 'fuji') {
-        fujiEl.classList.remove('hidden');
-        tokyoEl.classList.add('hidden');
-        btnFuji.className = 'px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-vermilion text-white shadow transition cursor-pointer';
-        btnTokyo.className = 'px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-white hover:bg-sakura/50 text-indigojp border border-[#E4DDD2] transition cursor-pointer';
-      } else {
-        fujiEl.classList.add('hidden');
-        tokyoEl.classList.remove('hidden');
-        btnTokyo.className = 'px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-vermilion text-white shadow transition cursor-pointer';
-        btnFuji.className = 'px-4 py-2.5 rounded-2xl font-heading text-xs sm:text-sm font-bold bg-white hover:bg-sakura/50 text-indigojp border border-[#E4DDD2] transition cursor-pointer';
-      }
-    }
-
-    // 5. ฟังก์ชันกรองและเรนเดอร์แพลน 5 วัน
-    function renderDayFilterBar() {
-      const bar = document.getElementById('day-filter-bar');
-      const items = [
-        { id: 'all', label: 'ทั้งหมด (5 วัน)' },
-        { id: 1, label: 'วันที่ 1' },
-        { id: 2, label: 'วันที่ 2' },
-        { id: 3, label: 'วันที่ 3 (ค้างฟูจิ)' },
-        { id: 4, label: 'วันที่ 4 (ฟูจิเช้า)' },
-        { id: 5, label: 'วันที่ 5' }
-      ];
-      bar.innerHTML = items.map(item => {
-        const isActive = activeDayFilter === item.id;
-        return `
-          <button onclick="selectDayFilter(${typeof item.id === 'string' ? `'${item.id}'` : item.id})"
-                  class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold transition cursor-pointer ${isActive ? 'bg-vermilion text-white shadow' : 'bg-white hover:bg-sakura/50 text-indigojp border border-[#E4DDD2]'}">
-            ${item.label}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectDayFilter(dayId) {
-      activeDayFilter = dayId;
-      renderDayFilterBar();
-      renderItinerary();
-    }
+    let activeFoodCat = 'ทั้งหมด';
+    let activePhraseCat = 'ทั้งหมด';
+    const PHRASE_CATS = ['ทั้งหมด', ...new Set(PHRASES_DATA.map(p => p.cat))];
 
     function renderItinerary() {
-      const container = document.getElementById('itinerary-container');
-      const list = activeDayFilter === 'all' ? itineraryData : itineraryData.filter(d => d.dayNumber === activeDayFilter);
+      const container = document.getElementById('itineraryContainer');
+      const filtered = activeDayFilter === 'all'
+        ? ITINERARY_DATA
+        : ITINERARY_DATA.filter(d => String(d.day) === activeDayFilter);
 
-      container.innerHTML = list.map(day => `
-        <article class="avoid-break bg-white rounded-3xl border border-[#E4DDD2] shadow-sm overflow-hidden">
-          <!-- หัวข้อประจำวัน -->
-          <div class="${day.badgeColor} text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="bg-white/20 backdrop-blur-sm text-white font-heading text-xs font-bold px-3 py-0.5 rounded-full">DAY 0${day.dayNumber}</span>
-                <span class="bg-black/20 text-white font-heading text-xs font-semibold px-3 py-0.5 rounded-full">🏨 ${day.stayLabel}</span>
-              </div>
-              <h3 class="font-heading text-xl sm:text-2xl font-bold leading-snug">${day.title}</h3>
-              <p class="text-xs sm:text-sm text-white/90 mt-1">${day.subtitle}</p>
+      container.innerHTML = filtered.map(dayObj => `
+        <div id="day-card-${dayObj.day}" class="rounded-3xl bg-white border-2 ${dayObj.borderColor} shadow-sm overflow-hidden print-avoid-break">
+          <div class="${dayObj.bgSoft} px-5 sm:px-7 py-4 border-b ${dayObj.borderColor} flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1 rounded-full ${dayObj.badgeColor} font-heading font-bold text-sm shadow-sm">DAY ${dayObj.day}</span>
+              <h3 class="font-heading font-bold text-base sm:text-xl text-[#0F172A]">${dayObj.subtitle}</h3>
             </div>
-            <a href="${day.fullRouteUrl}" target="_blank" rel="noopener noreferrer"
-               class="no-print flex-shrink-0 inline-flex items-center justify-center gap-2 bg-white hover:bg-cream text-indigojp font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-md transition">
-              🗺️ เปิดเส้นทางรวมทั้งวันใน Google Maps
-            </a>
           </div>
 
-          <!-- ไทม์ไลน์กิจกรรม -->
-          <div class="p-5 sm:p-6 timeline-rail space-y-6">
-            ${day.activities.map(act => `
-              <div class="relative pl-9 sm:pl-10">
-                <span class="absolute left-2 top-2 w-3.5 h-3.5 rounded-full ${day.badgeColor} border-2 border-white shadow"></span>
-                <div class="bg-cream rounded-2xl border border-[#EAE4DA] overflow-hidden">
-                  <div class="grid grid-cols-1 md:grid-cols-12">
-                    <!-- ภาพถ่ายสถานที่จริง -->
-                    <div class="md:col-span-4 relative min-h-[175px] bg-indigojp/10">
-                      <img src="${act.image}"
-                           onerror="this.onerror=null;this.src='https://placehold.co/600x400/1D3557/FAF6F0?text=${act.fallbackText}';"
-                           alt="${act.name}" class="w-full h-full object-cover">
-                      <span class="absolute top-2.5 left-2.5 bg-indigojp/90 text-white font-heading text-xs font-bold px-3 py-1 rounded-full shadow">
-                        ${act.time}
-                      </span>
-                    </div>
+          <div class="p-5 sm:p-7 space-y-6">
+            ${dayObj.stops.map((stop, idx) => `
+              <div class="relative pl-6 sm:pl-8 ${idx < dayObj.stops.length - 1 ? 'pb-6 border-l-2 border-dashed border-slate-200' : ''}">
+                <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white shadow" style="background-color: ${dayObj.dotColor}"></span>
 
-                    <!-- รายละเอียด -->
-                    <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-between space-y-3">
-                      <div>
-                        <h4 class="font-heading font-bold text-indigojp text-base sm:text-lg leading-snug">${act.name}</h4>
-                        <p class="text-sm text-gray-700 mt-1.5">
-                          <span class="font-heading font-semibold text-matcha">📸 มุมถ่ายรูปห้ามพลาด:</span> ${act.photoSpot}
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3 text-xs sm:text-sm">
-                          <div class="bg-white rounded-xl p-3 border border-gray-100">
-                            <span class="font-heading font-bold text-indigojp block mb-0.5">🚆 วิธีเดินทางอย่างละเอียด</span>
-                            <span class="text-gray-700 leading-relaxed">${act.transit}</span>
-                          </div>
-                          <div class="bg-white rounded-xl p-3 border border-gray-100">
-                            <span class="font-heading font-bold text-vermilion block mb-0.5">🍜 ร้านอาหารแนะนำ</span>
-                            <span class="text-gray-700 leading-relaxed">${act.food}</span>
-                          </div>
+                <div class="grid grid-cols-1 ${stop.img ? 'lg:grid-cols-12' : ''} gap-4 items-start">
+                  ${stop.img ? `
+                    <div class="lg:col-span-4">
+                      <div
+                        class="group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10] cursor-pointer shadow-sm border border-slate-200"
+                        onclick="openLightbox('${stop.img.replace(/'/g, "\\'")}', '${stop.name.replace(/'/g, "\\'")}', '${(stop.caption || '').replace(/'/g, "\\'")}', '${stop.maps[0]?.url || '#'}')"
+                      >
+                        <img
+                          src="${stop.img}"
+                          alt="${stop.name}"
+                          loading="lazy"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          onerror="handleImgError(this, '${stop.name.replace(/'/g, "\\'")}')"
+                        />
+                        <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-heading backdrop-blur-sm">
+                          🔍 คลิกขยายภาพ
                         </div>
                       </div>
+                    </div>
+                  ` : ''}
 
-                      <!-- ปุ่ม Google Maps รายจุด -->
-                      <div class="pt-2 border-t border-[#E4DDD2] flex flex-wrap items-center gap-1.5">
-                        <span class="font-heading text-xs font-semibold text-gray-500 mr-1">พิกัดนำทาง:</span>
-                        ${act.links.map(link => `
-                          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(link.query)}"
-                             target="_blank" rel="noopener noreferrer"
-                             class="inline-flex items-center gap-1 bg-white hover:bg-vermilion hover:text-white text-indigojp border border-gray-200 font-heading text-xs font-semibold px-2.5 py-1 rounded-full transition">
-                            📍 ${link.label}
-                          </a>
-                        `).join('')}
-                      </div>
+                  <div class="${stop.img ? 'lg:col-span-8' : ''} space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-heading font-semibold">🕒 ${stop.time}</span>
+                      <span class="text-xs text-slate-400 font-medium">${stop.en}</span>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-[#0F172A]">${stop.name}</h4>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700">
+                      <strong class="text-[#0F172A]">🚇 การเดินทาง:</strong> ${stop.transport}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <strong class="text-slate-800">✨ ไฮไลต์ &amp; คำแนะนำ:</strong> ${stop.highlight}
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      ${stop.maps.map(m => `
+                        <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 text-xs font-heading font-semibold transition-colors">
+                          📍 ${m.label} (Google Maps)
+                        </a>
+                      `).join('')}
                     </div>
                   </div>
                 </div>
               </div>
             `).join('')}
+
+            ${dayObj.altPlan ? `
+              <div class="mt-4 p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-heading font-bold text-base text-amber-300">✨ ${dayObj.altPlan.title}</div>
+                  <span class="text-xs text-slate-300">${dayObj.altPlan.desc}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${dayObj.altPlan.items.map(item => `
+                    <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 flex flex-col justify-between space-y-2">
+                      <div>
+                        <div class="font-heading font-bold text-sm text-white">${item.name}</div>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${item.note}</p>
+                      </div>
+                      <a href="${item.map}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-heading font-semibold text-amber-300 hover:underline">
+                        📍 เปิดใน Google Maps →
+                      </a>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
           </div>
-        </article>
+        </div>
       `).join('');
     }
 
-    // 6. ฟังก์ชันคลังคำศัพท์ 64 ประโยค
+    function renderRestaurants() {
+      const grid = document.getElementById('restaurantsGrid');
+      const filtered = activeFoodCat === 'ทั้งหมด'
+        ? RESTAURANTS_DATA
+        : RESTAURANTS_DATA.filter(r => r.cat === activeFoodCat);
+
+      grid.innerHTML = filtered.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-heading font-semibold bg-red-50 text-[#C81D25]">${r.cat}</span>
+              <span class="font-zh text-xs font-bold text-slate-500">${r.zh}</span>
+            </div>
+            <h4 class="font-heading font-bold text-base text-[#0F172A]">${r.name}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.dish}</p>
+            <div class="mt-2 text-xs font-heading font-semibold text-amber-700">💰 ${r.price}</div>
+          </div>
+          <a href="${r.map}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 w-full py-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] text-slate-800 hover:text-white text-xs font-heading font-semibold transition-colors">
+            📍 เปิดใน Google Maps
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function renderPhotoSpots() {
+      const grid = document.getElementById('photoSpotsGrid');
+      grid.innerHTML = PHOTO_SPOTS_DATA.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div
+              class="relative aspect-[16/10] bg-slate-100 cursor-pointer overflow-hidden group"
+              onclick="openLightbox('${p.img.replace(/'/g, "\\'")}', '${p.title.replace(/'/g, "\\'")}', '${p.tip.replace(/'/g, "\\'")}', '${p.map}')"
+            >
+              <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="handleImgError(this, '${p.title.replace(/'/g, "\\'")}')" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-heading font-bold text-white bg-[#C81D25]/90">#${p.no}</span>
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/75 text-amber-300 text-[10px] font-heading">🕒 ${p.time}</span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-heading font-bold text-base text-[#0F172A]">${p.title}</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${p.tip}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <a href="${p.map}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 text-xs font-heading font-semibold transition-colors">
+              📍 ปักหมุด Google Maps
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderPhraseCategories() {
-      const container = document.getElementById('phrase-categories');
-      container.innerHTML = phraseCategories.map(cat => {
-        const isActive = activeCategory === cat.id;
+      const wrap = document.getElementById('phraseCategoryPills');
+      wrap.innerHTML = PHRASE_CATS.map(cat => {
+        const count = cat === 'ทั้งหมด' ? PHRASES_DATA.length : PHRASES_DATA.filter(p => p.cat === cat).length;
+        const active = cat === activePhraseCat;
         return `
-          <button onclick="selectCategory('${cat.id}')"
-                  class="px-3 py-1.5 rounded-full font-heading text-xs font-semibold transition cursor-pointer ${isActive ? 'bg-vermilion text-white shadow' : 'bg-cream hover:bg-sakura/50 text-indigojp border border-gray-200'}">
-            ${cat.label}
+          <button
+            onclick="selectPhraseCat('${cat}')"
+            class="px-3 py-1.5 rounded-full text-xs font-heading font-semibold transition-all ${active ? 'bg-[#C81D25] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
+          >
+            ${cat} (${count})
           </button>
         `;
       }).join('');
     }
 
-    function selectCategory(catId) {
-      activeCategory = catId;
+    function selectPhraseCat(cat) {
+      activePhraseCat = cat;
       renderPhraseCategories();
-      filterPhrases();
+      renderPhrases();
     }
 
-    function filterPhrases() {
-      const query = document.getElementById('phrase-search').value.trim().toLowerCase();
-      const filtered = survivalPhrases.filter(item => {
-        const matchCat = activeCategory === 'all' || item.cat === activeCategory;
-        const matchQuery = !query ||
-          item.thai.toLowerCase().includes(query) ||
-          item.reading.toLowerCase().includes(query) ||
-          item.jp.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+    function renderPhrases() {
+      const q = (document.getElementById('phraseSearchInput').value || '').trim().toLowerCase();
+      const filtered = PHRASES_DATA.filter(p => {
+        const matchCat = activePhraseCat === 'ทั้งหมด' || p.cat === activePhraseCat;
+        const matchQ = !q || p.th.toLowerCase().includes(q) || p.zh.toLowerCase().includes(q) || p.py.toLowerCase().includes(q) || p.ph.toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      document.getElementById('phrase-count-label').textContent = `กำลังแสดง ${filtered.length} จาก ${survivalPhrases.length} ประโยค`;
+      document.getElementById('phraseCountLabel').textContent = `แสดง ${filtered.length} ประโยค จากทั้งหมด ${PHRASES_DATA.length} ประโยค`;
 
-      const grid = document.getElementById('phrases-grid');
+      const grid = document.getElementById('phrasesGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-[#E4DDD2]">
-            <p class="font-heading text-base font-bold text-indigojp">ไม่พบคำศัพท์ที่ค้นหา</p>
-            <p class="text-sm text-gray-500 mt-1">ลองเปลี่ยนคำค้นหา หรือกดเลือก “ทั้งหมด (64)” ครับ</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">ไม่พบประโยคที่ค้นหา ลองเปลี่ยนคำค้นหาดูนะครับ</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const catObj = phraseCategories.find(c => c.id === item.cat);
-        const catLabel = catObj ? catObj.label : '';
-        const safeJp = item.jp.replace(/'/g, "\\'");
-        return `
-          <div class="avoid-break bg-white rounded-2xl p-4 sm:p-5 border border-[#E4DDD2] shadow-sm flex flex-col justify-between gap-3">
-            <div>
-              <span class="inline-block text-[11px] font-heading font-bold text-matcha bg-matcha/10 px-2.5 py-0.5 rounded-full mb-1.5">${catLabel}</span>
-              <p class="font-heading font-bold text-indigojp text-base leading-snug">${item.thai}</p>
-              <div class="mt-2.5 bg-cream rounded-xl p-3 border border-[#EAE4DA]">
-                <p class="font-heading text-xl sm:text-2xl font-extrabold text-indigojp leading-snug">${item.jp}</p>
-                <p class="font-heading text-sm sm:text-base font-semibold text-vermilion mt-1">🗣️ คำอ่าน: ${item.reading}</p>
-              </div>
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-sm p-4 flex flex-col justify-between space-y-3 transition-all">
+          <div class="cursor-pointer" onclick="openPhraseModal(${PHRASES_DATA.indexOf(p)})">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-heading font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${p.cat}</span>
+              <span class="text-[11px] text-slate-400">กดเพื่อขยาย</span>
             </div>
-            <div class="no-print flex flex-wrap items-center gap-2 pt-1">
-              <button onclick="speakJapanese('${safeJp}')"
-                      class="inline-flex items-center gap-1 bg-matcha hover:opacity-90 text-white font-heading text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer">
-                🔊 ฟังเสียง
-              </button>
-              <button onclick="copyJapanese('${safeJp}')"
-                      class="inline-flex items-center gap-1 bg-cream hover:bg-gray-200 text-indigojp border border-gray-200 font-heading text-xs font-semibold px-3 py-1.5 rounded-full transition cursor-pointer">
-                📋 คัดลอก
-              </button>
-              <button onclick='openFullscreenModal(${JSON.stringify(item).replace(/'/g, "&#39;")}, "${catLabel}")'
-                      class="inline-flex items-center gap-1 bg-indigojp hover:bg-vermilion text-white font-heading text-xs font-semibold px-3 py-1.5 rounded-full transition ml-auto cursor-pointer">
-                🔍 ขยายเต็มจอ
-              </button>
-            </div>
+            <div class="font-heading font-bold text-sm sm:text-base text-[#0F172A]">${p.th}</div>
+            <div class="font-zh font-bold text-xl text-[#C81D25] mt-1.5 leading-snug">${p.zh}</div>
+            <div class="text-xs text-sky-700 mt-1">${p.py}</div>
+            <div class="text-xs font-heading font-semibold text-amber-700">คำอ่าน: ${p.ph}</div>
           </div>
-        `;
-      }).join('');
+
+          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 no-print">
+            <button onclick="speakChinese('${p.zh.replace(/'/g, "\\'")}')" class="flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-[#0F172A] hover:text-white text-slate-700 text-xs font-heading font-medium transition-colors">
+              🔊 ฟังเสียง
+            </button>
+            <button onclick="openPhraseModal(${PHRASES_DATA.indexOf(p)})" class="flex-1 py-1.5 rounded-lg bg-amber-50 hover:bg-[#D97706] hover:text-white text-amber-800 text-xs font-heading font-medium transition-colors">
+              📱 ขยายจอ
+            </button>
+            <button onclick="copyText('${p.zh.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-heading font-medium transition-colors" title="คัดลอก">
+              📋
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    // 7. ฟังเสียงอ่านภาษาญี่ปุ่น (Web Speech API)
-    function speakJapanese(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'ja-JP';
-        utterance.rate = 0.92;
-        window.speechSynthesis.speak(utterance);
+    function renderMapsHub() {
+      const grid = document.getElementById('mapsHubGrid');
+      grid.innerHTML = MAPS_HUB_DATA.map(grp => `
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+          <h3 class="font-heading font-bold text-lg text-[#0F172A] border-b border-slate-100 pb-2">${grp.group}</h3>
+          <div class="space-y-2">
+            ${grp.items.map(item => `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 hover:border-emerald-200 transition-colors group">
+                <span class="text-xs sm:text-sm font-medium text-slate-700 group-hover:text-emerald-900">${item.name}</span>
+                <span class="shrink-0 text-xs font-heading font-semibold text-emerald-700">📍 เปิด Maps →</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 6. ระบบ Navigation, Jump to Day, Modals, Audio & Copy
+    // =========================================================
+    function switchTopTab(tabName) {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `nav-tab-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all ${
+          isActive ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 font-medium'
+        }`;
+      });
+
+      const sections = {
+        overview: document.getElementById('sec-overview'),
+        hotels: document.getElementById('sec-hotels'),
+        itinerary: document.getElementById('sec-itinerary'),
+        highlights: document.getElementById('sec-highlights'),
+        phrases: document.getElementById('sec-phrases'),
+        maps: document.getElementById('sec-maps')
+      };
+
+      const hero = document.getElementById('heroBanner');
+      if (tabName === 'all') {
+        hero.classList.remove('hidden');
+        Object.values(sections).forEach(s => s.classList.remove('hidden'));
       } else {
-        showToast('เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติครับ');
+        hero.classList.add('hidden');
+        Object.entries(sections).forEach(([k, s]) => {
+          s.classList.toggle('hidden', k !== tabName);
+        });
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 8. คัดลอกข้อความ (ใช้ document.execCommand ตามข้อกำหนด)
-    function copyJapanese(text) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.style.position = 'fixed';
-      tempInput.style.left = '-9999px';
-      document.body.appendChild(tempInput);
-      tempInput.select();
+    function jumpToDay(dayStr) {
+      activeDayFilter = dayStr;
+      document.querySelectorAll('.day-pill').forEach(b => {
+        const isAct = b.dataset.day === activeDayFilter;
+        b.className = `day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold transition-all ${
+          isAct ? 'bg-[#0F172A] text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+        }`;
+      });
+      renderItinerary();
+      switchTopTab('itinerary');
+    }
+
+    function openLightbox(src, title, caption, mapUrl) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxCaption').textContent = caption;
+      const mapBtn = document.getElementById('lightboxMapLink');
+      if (mapUrl && mapUrl !== '#') {
+        mapBtn.href = mapUrl;
+        mapBtn.classList.remove('hidden');
+      } else {
+        mapBtn.classList.add('hidden');
+      }
+      document.getElementById('imageLightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('imageLightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openPhraseModal(index) {
+      const p = PHRASES_DATA[index];
+      if (!p) return;
+      document.getElementById('modalPhraseCat').textContent = p.cat;
+      document.getElementById('modalPhraseZh').textContent = p.zh;
+      document.getElementById('modalPhrasePinyin').textContent = p.py;
+      document.getElementById('modalPhrasePhonetic').textContent = `คำอ่าน: ${p.ph}`;
+      document.getElementById('modalPhraseTh').textContent = p.th;
+      document.getElementById('modalSpeakBtn').onclick = () => speakChinese(p.zh);
+      document.getElementById('modalCopyBtn').onclick = () => copyText(p.zh);
+      document.getElementById('phraseModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhraseModal() {
+      document.getElementById('phraseModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function speakChinese(text) {
       try {
-        document.execCommand('copy');
-        showToast(`คัดลอก "${text}" เรียบร้อยแล้ว!`);
-      } catch (err) {
-        showToast('ไม่สามารถคัดลอกข้อความได้');
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'zh-CN';
+          utter.rate = 0.88;
+          window.speechSynthesis.speak(utter);
+        } else {
+          showToast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียงอัตโนมัติ');
+        }
+      } catch (e) {
+        showToast('ไม่สามารถเปิดเสียงได้ในขณะนี้');
       }
-      document.body.removeChild(tempInput);
     }
 
+    function copyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('คัดลอกภาษาจีนแล้ว: ' + text);
+      } catch (e) {
+        showToast('คัดลอกไม่สำเร็จ');
+      }
+    }
+
+    let toastTimer;
     function showToast(msg) {
-      const toast = document.getElementById('toast-box');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
     }
 
-    // 9. หน้าต่างขยายเต็มจอ (Show Staff Modal)
-    function openFullscreenModal(item, catLabel) {
-      document.getElementById('modal-category').textContent = catLabel;
-      document.getElementById('modal-thai').textContent = item.thai;
-      document.getElementById('modal-jp').textContent = item.jp;
-      document.getElementById('modal-reading').textContent = `คำอ่าน: ${item.reading}`;
-      document.getElementById('modal-speak-btn').onclick = () => speakJapanese(item.jp);
-      document.getElementById('fullscreen-modal').classList.remove('hidden');
-    }
+    // อัปเดต Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('scrollProgressBar').style.width = pct + '%';
+    });
 
-    function closeFullscreenModal() {
-      document.getElementById('fullscreen-modal').classList.add('hidden');
-    }
+    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTopTab(btn.dataset.tab));
+      });
 
-    // 10. พิมพ์ / บันทึกเป็น PDF แบบแสดงครบทุกวัน
-    function printGuide() {
-      const prevFilter = activeDayFilter;
-      activeDayFilter = 'all';
-      renderDayFilterBar();
+      document.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDayFilter = btn.dataset.day;
+          document.querySelectorAll('.day-pill').forEach(b => {
+            const isAct = b.dataset.day === activeDayFilter;
+            b.className = `day-pill px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold transition-all ${
+              isAct ? 'bg-[#0F172A] text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`;
+          });
+          renderItinerary();
+        });
+      });
+
+      document.querySelectorAll('.food-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFoodCat = btn.dataset.fcat;
+          document.querySelectorAll('.food-pill').forEach(b => {
+            const isAct = b.dataset.fcat === activeFoodCat;
+            b.className = `food-pill px-3 py-1.5 rounded-full text-xs font-heading font-semibold transition-all ${
+              isAct ? 'bg-[#0F172A] text-white' : 'bg-white border border-slate-200 text-slate-700'
+            }`;
+          });
+          renderRestaurants();
+        });
+      });
+
+      document.getElementById('phraseSearchInput').addEventListener('input', renderPhrases);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closePhraseModal();
+        }
+      });
+
       renderItinerary();
-      setTimeout(() => {
-        window.print();
-        activeDayFilter = prevFilter;
-        renderDayFilterBar();
-        renderItinerary();
-      }, 250);
-    }
-
-    // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
-    document.addEventListener('DOMContentLoaded', () => {
-      renderHotels();
-      renderDayFilterBar();
-      renderItinerary();
+      renderRestaurants();
+      renderPhotoSpots();
       renderPhraseCategories();
-      filterPhrases();
+      renderPhrases();
+      renderMapsHub();
     });
   </script>
 </body>
